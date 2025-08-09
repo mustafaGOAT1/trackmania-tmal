@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TMAL — Campaign (Coming Soon)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Orbitron:wght@700&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: #04060a;
+      color: #fff;
+      font-family: Montserrat
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px
+    }
+
+    nav {
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03)
+    }
+
+    .logo {
+      display: flex;
+      gap: 10px;
+      align-items: center
+    }
+
+    .main {
+      min-height: 78vh;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border-radius: 14px;
+      padding: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      max-width: 760px;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.6)
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffcc2f, #ff6a3d);
+      color: #071017;
+      font-weight: 800;
+      margin-bottom: 12px
+    }
+
+    .title {
+      font-family: Orbitron, sans-serif;
+      font-weight: 900;
+      font-size: clamp(22px, 4.2vw, 36px);
+      margin: 8px 0
+    }
+
+    .desc {
+      color: rgba(255, 255, 255, 0.86);
+      margin-top: 8px
+    }
+
+    .big-btn {
+      display: inline-block;
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin-top: 18px;
+      background: linear-gradient(90deg, #ffcc2f, #ff6a3d);
+      color: #071017;
+      font-weight: 800;
+      text-decoration: none
+    }
+
+    .small {
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 10px;
+      font-size: 13px
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;padding:12px 0">
+      <a href="index.html" class="logo" style="text-decoration:none;color:inherit">
+        <svg width="38" height="38" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0" stop-color="#ffcc2f" />
+              <stop offset="1" stop-color="#ff6a3d" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="10" fill="#071017" />
+          <path d="M12 44 L28 18 L52 44 Z" fill="url(#g1)" />
+        </svg>
+        <div style="margin-left:8px">
+          <div style="font-weight:800">TMAL</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.6)">TrackMania Arab League</div>
+        </div>
+      </a>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a href="index.html" style="color:rgba(255,255,255,0.9);text-decoration:none">Home</a>
+        <a href="tracks.html" style="color:rgba(255,255,255,0.9);text-decoration:none">Tracks</a>
+        <a href="tournament.html" style="color:rgba(255,255,255,0.9);text-decoration:none">Tournament</a>
+        <a href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener"
+          style="background:linear-gradient(90deg,#ffcc2f,#ff6a3d);padding:8px 12px;border-radius:8px;color:#071017;font-weight:700">Discord</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="main">
+    <div class="card">
+      <div class="badge">CAMPAIGN</div>
+      <h1 class="title">TMAL Campaigns — Coming Soon</h1>
+      <p class="desc">Campaigns are curated playlists of TMAL original tracks created by members. Expect seasonal runs,
+        medals, club progression and community highlights. Right now the campaigns are in development — we’re polishing
+        tracks and reward systems to make it premium.</p>
+
+      <a class="big-btn" href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener">Get updates on Discord</a>
+      <div class="small">Want to submit a campaign map? Share it in the Discord — creators are welcome.</div>
+    </div>
+  </main>
+
+  <footer style="text-align:center;padding:20px;color:rgba(255,255,255,0.66)">© 2025 TMAL</footer>
+</body>
+
+</html>

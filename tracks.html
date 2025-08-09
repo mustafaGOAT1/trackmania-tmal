@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TMAL — Tracks (Coming Soon)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Orbitron:wght@700&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: #03040a;
+      color: #fff;
+      font-family: Montserrat
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 28px
+    }
+
+    nav {
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03)
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      padding: 24px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      text-align: center;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.6)
+    }
+
+    .title {
+      font-family: Orbitron;
+      font-weight: 900;
+      font-size: clamp(22px, 4.2vw, 36px)
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ffcc2f, #ff6a3d);
+      color: #071017;
+      font-weight: 800;
+      margin-bottom: 12px
+    }
+
+    .cta {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 14px;
+      background: linear-gradient(90deg, #ffcc2f, #ff6a3d);
+      color: #071017;
+      border-radius: 10px;
+      font-weight: 800;
+      text-decoration: none
+    }
+
+    .small {
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 10px;
+      font-size: 13px
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;padding:12px 0">
+      <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit">
+        <svg width="38" height="38" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="g2" x1="0" x2="1">
+              <stop offset="0" stop-color="#ffcc2f" />
+              <stop offset="1" stop-color="#ff6a3d" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="10" fill="#071017" />
+          <path d="M12 44 L28 18 L52 44 Z" fill="url(#g2)" />
+        </svg>
+        <div style="margin-left:8px">
+          <div style="font-weight:800">TMAL</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.6)">TrackMania Arab League</div>
+        </div>
+      </a>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a href="index.html" style="color:rgba(255,255,255,0.9);text-decoration:none">Home</a>
+        <a href="campaign.html" style="color:rgba(255,255,255,0.9);text-decoration:none">Campaign</a>
+        <a href="tournament.html" style="color:rgba(255,255,255,0.9);text-decoration:none">Tournament</a>
+        <a href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener"
+          style="background:linear-gradient(90deg,#ffcc2f,#ff6a3d);padding:8px 12px;border-radius:8px;color:#071017;font-weight:700">Discord</a>
+      </div>
+    </div>
+  </nav>
+
+  <main style="min-height:72vh;display:flex;align-items:center;justify-content:center">
+    <div class="card container">
+      <div class="badge">TRACKS</div>
+      <h1 class="title">TMAL Originals — Coming Soon</h1>
+      <p style="color:rgba(255,255,255,0.88);margin-top:10px">We are building original TMAL maps inspired by the Middle
+        East — deserts, neon cities, coastal tracks and more. These are creator-made tracks by our community and will be
+        hosted as official TMAL content.</p>
+
+      <a class="cta" href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener">Get updates on Discord</a>
+      <div class="small">Want to submit a map? Post it on Discord under #track-submissions — creators will be featured.
+      </div>
+    </div>
+  </main>
+
+  <footer style="text-align:center;padding:22px;color:rgba(255,255,255,0.68)">© 2025 TMAL</footer>
+</body>
+
+</html>

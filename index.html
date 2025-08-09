@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TMAL — TrackMania Arab League</title>
+
+  <!-- Tailwind utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- GSAP + plugins -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/MotionPathPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Orbitron:wght@700;900&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #04060a;
+      --accent-a: #ffcc2f;
+      --accent-b: #ff6a3d;
+      --muted: rgba(255, 255, 255, 0.82);
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      height: 100%
+    }
+
+    body {
+      margin: 0;
+      font-family: Montserrat, sans-serif;
+      background: radial-gradient(800px 360px at 12% 10%, rgba(255, 204, 47, 0.03), transparent), var(--bg);
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 80;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 18px
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 0;
+    }
+
+    /* logo */
+    .logo {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .logo .title {
+      font-weight: 900;
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .logo .sub {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-top: -3px
+    }
+
+    /* nav links */
+    .nav-links {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.02);
+      transform: translateY(-3px);
+      transition: .16s;
+    }
+
+    /* mobile toggle */
+    .mobile-toggle {
+      display: none;
+      border-radius: 8px;
+      padding: 8px;
+      background: rgba(255, 255, 255, 0.03)
+    }
+
+    /* hero */
+    .hero {
+      position: relative;
+      min-height: 86vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      z-index: 40;
+      text-align: center;
+      max-width: 1080px;
+      padding: 46px 18px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+      color: #071017;
+      font-weight: 800;
+    }
+
+    /* big title */
+    .title {
+      font-family: Orbitron, sans-serif;
+      font-weight: 900;
+      font-size: clamp(36px, 7.4vw, 84px);
+      margin: 18px 0 8px;
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+      text-shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: clamp(15px, 2.2vw, 20px);
+      margin-bottom: 18px;
+    }
+
+    /* hero ctA buttons */
+    .cta {
+      display: inline-flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: 800;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      box-shadow: 0 16px 46px rgba(0, 0, 0, 0.55);
+      transition: transform .16s, box-shadow .16s;
+    }
+
+    .btn-ghost {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+      color: #071017;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 26px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    /* track / car layer */
+    .track-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 20;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .track-svg {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1400px;
+      opacity: 0.16;
+    }
+
+    /* parallax layers */
+    .parallax {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      pointer-events: none;
+      transform: translateZ(0);
+    }
+
+    /* particle canvas */
+    #particleCanvas {
+      position: absolute;
+      inset: 0;
+      z-index: 8;
+      pointer-events: none;
+    }
+
+    /* section cards */
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    /* features layout */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .feature h4 {
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    /* footer */
+    .footer {
+      padding: 28px 0;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.68)
+    }
+
+    /* responsive */
+    @media (max-width:980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      .features {
+        grid-template-columns: 1fr;
+      }
+
+      .track-svg {
+        width: 1100px;
+        opacity: 0.12;
+        transform: translateX(-60%) scale(.82);
+      }
+    }
+
+    /* reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+        animation: none !important
+      }
+
+      .track-svg,
+      .parallax {
+        display: none
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="logo" aria-label="TMAL Home">
+          <!-- improved emblem -->
+          <svg width="44" height="44" viewBox="0 0 64 64" aria-hidden focusable="false">
+            <defs>
+              <linearGradient id="lg1" x1="0" x2="1">
+                <stop offset="0" stop-color="#ffcc2f" />
+                <stop offset="1" stop-color="#ff6a3d" />
+              </linearGradient>
+            </defs>
+            <rect width="64" height="64" rx="12" fill="#071017"></rect>
+            <path d="M12 44 L28 18 L52 44 Z" fill="url(#lg1)"></path>
+          </svg>
+          <div>
+            <div class="title">TMAL</div>
+            <div class="sub">TrackMania Arab League</div>
+          </div>
+        </a>
+
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="campaign.html" id="navCampaign">Campaign</a>
+          <a href="tracks.html" id="navTracks">Tracks</a>
+          <a href="tournament.html">Tournament</a>
+          <a href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener"
+            style="background:linear-gradient(90deg,var(--accent-a),var(--accent-b));padding:8px 12px;border-radius:10px;color:#071017;font-weight:800">Discord</a>
+        </div>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M4 7h16M4 12h16M4 17h16" stroke="#fff" stroke-width="1.6" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- mobile menu (hidden by default, toggled via JS) -->
+  <div id="mobileMenu" aria-hidden="true"
+    style="position:fixed;inset:0;display:none;z-index:90;background:linear-gradient(180deg,rgba(0,0,0,0.6),rgba(0,0,0,0.86));backdrop-filter:blur(8px)">
+    <div
+      style="max-width:420px;margin:80px auto;background:rgba(7,10,14,0.96);padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);">
+      <nav style="display:flex;flex-direction:column;gap:12px">
+        <a href="index.html" class="mobile-link">Home</a>
+        <a href="campaign.html" class="mobile-link">Campaign</a>
+        <a href="tracks.html" class="mobile-link">Tracks</a>
+        <a href="tournament.html" class="mobile-link">Tournament</a>
+        <a href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener" class="mobile-link"
+          style="background:linear-gradient(90deg,var(--accent-a),var(--accent-b));color:#071017;padding:10px;border-radius:8px;text-align:center">Discord</a>
+        <button id="mobileClose"
+          style="margin-top:8px;padding:10px;border-radius:8px;background:rgba(255,255,255,0.03)">Close</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero">
+    <canvas id="particleCanvas" width="1" height="1"></canvas>
+
+    <!-- track & cars vector layer -->
+    <div class="track-layer">
+      <svg class="track-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="gA" x1="0" x2="1">
+            <stop offset="0" stop-color="#ffcc2f" />
+            <stop offset="1" stop-color="#ff6a3d" />
+          </linearGradient>
+          <filter id="fBlur">
+            <feGaussianBlur stdDeviation="18" />
+          </filter>
+        </defs>
+
+        <!-- subtle streaks -->
+        <g filter="url(#fBlur)">
+          <path id="pathMain" d="M-240 760 C 120 540 480 520 860 640 C 1140 720 1440 520 1900 620" stroke="url(#gA)"
+            stroke-width="18" fill="none" stroke-linecap="round"></path>
+        </g>
+
+        <!-- rich car shapes (SVG) - will be motionPath-animated -->
+        <g id="svgCars">
+          <g id="carA" transform="translate(-120,640)" style="transform-origin:center;">
+            <rect x="-30" y="-10" width="180" height="40" rx="10" fill="#0b0f13"></rect>
+            <rect x="0" y="-18" width="80" height="24" rx="6" fill="#ffcc2f"></rect>
+            <circle cx="20" cy="22" r="12" fill="#071017"></circle>
+            <circle cx="100" cy="22" r="12" fill="#071017"></circle>
+          </g>
+
+          <g id="carB" transform="translate(-80,680)" style="transform-origin:center;">
+            <rect x="-24" y="-10" width="140" height="36" rx="8" fill="#071017"></rect>
+            <rect x="0" y="-14" width="64" height="18" rx="5" fill="#ff6a3d"></rect>
+            <circle cx="18" cy="18" r="10" fill="#050505"></circle>
+            <circle cx="96" cy="18" r="10" fill="#050505"></circle>
+          </g>
+        </g>
+      </svg>
+    </div>
+
+    <!-- parallax decorative layers (respond to mouse) -->
+    <div class="parallax" style="z-index:12">
+      <svg viewBox="0 0 1600 900" style="width:1600px;height:900px;opacity:0.06;pointer-events:none">
+        <defs>
+          <linearGradient id="g2" x1="0" x2="1">
+            <stop offset="0" stop-color="#ffcc2f" />
+            <stop offset="1" stop-color="#ff6a3d" />
+          </linearGradient>
+        </defs>
+        <rect x="1400" y="60" width="500" height="500" rx="32" fill="url(#g2)"></rect>
+        <circle cx="300" cy="120" r="120" fill="rgba(255,255,255,0.02)"></circle>
+      </svg>
+    </div>
+
+    <div class="hero-inner container">
+      <span class="badge">MIDDLE EAST • COMMUNITY</span>
+      <h1 class="title">TrackMania Arab League — TMAL</h1>
+      <p class="lead">Home for Arabic-speaking TrackMania racers. Weekly tournaments, original TMAL maps, clubs and a
+        friendly community. Join the Discord — say salam and show your PB.</p>
+
+      <div class="cta">
+        <a class="btn btn-ghost" href="campaign.html">Campaign</a>
+        <a class="btn btn-ghost" href="tracks.html">Tracks</a>
+        <a class="btn btn-ghost" href="tournament.html">Tournament</a>
+        <a class="btn btn-primary" href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener">Join Discord</a>
+      </div>
+
+      <div class="features">
+        <div class="card feature">
+          <h4>Weekly Races</h4>
+          <p style="color:rgba(255,255,255,0.88)">Every Saturday — live server tournaments where everyone can join.</p>
+        </div>
+        <div class="card feature">
+          <h4>TMAL Original Maps</h4>
+          <p style="color:rgba(255,255,255,0.88)">Creator-made tracks inspired by deserts, cities & the Middle East.
+            Coming soon.</p>
+        </div>
+        <div class="card feature">
+          <h4>Friendly Community</h4>
+          <p style="color:rgba(255,255,255,0.88)">A place to learn lines, share replays, and meet teammates.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container mt-10 mb-12">
+    <section class="grid md:grid-cols-2 gap-8">
+      <div class="card">
+        <h3 class="font-bold text-xl">What is TrackMania?</h3>
+        <p style="color:rgba(255,255,255,0.85);line-height:1.6;margin-top:8px">
+          TrackMania is a fast, precision-focused arcade racer: short tracks, intense speedruns and community
+          creativity. TMAL brings that energy to the Arab world — build maps, race, compete and have fun.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3 class="font-bold text-xl">Join TMAL</h3>
+        <p style="color:rgba(255,255,255,0.85);line-height:1.6;margin-top:8px">
+          Our Discord is where the action is — server invites, tournament signups and community support. Click the
+          Discord button in the top-right to join.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div style="font-weight:800">TrackMania Arab League — TMAL</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.64)">© 2025 • Built for racing, built for friends.</div>
+    </div>
+  </footer>
+
+  <script>
+    /* -------------------------
+       Mobile menu toggle (no DOM removal)
+       ------------------------- */
+    const mobileToggle = document.getElementById('mobileToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileClose = document.getElementById('mobileClose');
+    mobileToggle && mobileToggle.addEventListener('click', () => {
+      const open = mobileMenu.style.display === 'block';
+      mobileMenu.style.display = open ? 'none' : 'block';
+      mobileMenu.setAttribute('aria-hidden', open ? 'true' : 'false');
+    });
+    mobileClose && mobileClose.addEventListener('click', () => { mobileMenu.style.display = 'none'; mobileMenu.setAttribute('aria-hidden', 'true'); });
+    // close mobile menu when clicking links (but do NOT remove link elements)
+    document.querySelectorAll('.mobile-link').forEach(a => {
+      a.addEventListener('click', () => { mobileMenu.style.display = 'none'; mobileMenu.setAttribute('aria-hidden', 'true'); });
+    });
+
+    /* -------------------------
+       GSAP: motion path for cars
+       ------------------------- */
+    gsap.registerPlugin(MotionPathPlugin);
+    try {
+      const path = document.querySelector('#pathMain');
+      const carA = document.querySelector('#carA');
+      const carB = document.querySelector('#carB');
+
+      gsap.to(carA, {
+        duration: 14, repeat: -1, ease: 'power1.inOut',
+        motionPath: { path: path, align: path, alignOrigin: [0.5, 0.5], autoRotate: true, start: 0 }
+      });
+      gsap.to(carB, {
+        duration: 10, repeat: -1, ease: 'power1.inOut', delay: 0.6,
+        motionPath: { path: path, align: path, alignOrigin: [0.5, 0.5], autoRotate: true, start: 0.2 }
+      });
+    } catch (e) { }
+
+    /* -------------------------
+       Parallax mouse movement
+       ------------------------- */
+    const hero = document.querySelector('.hero');
+    const parallaxLayers = document.querySelectorAll('.parallax, .track-layer, .hero-inner');
+    if (hero) {
+      hero.addEventListener('mousemove', (e) => {
+        const w = window.innerWidth, h = window.innerHeight;
+        const cx = (e.clientX - w / 2) / (w / 2);
+        const cy = (e.clientY - h / 2) / (h / 2);
+        // subtle moves
+        document.querySelectorAll('.parallax').forEach((el, i) => {
+          el.style.transform = `translate3d(${cx * (10 + i * 3)}px, ${cy * (6 + i * 2)}px, 0)`;
+        });
+        document.querySelectorAll('.track-layer').forEach((el) => el.style.transform = `translate3d(${cx * -16}px, ${cy * -8}px, 0)`);
+        document.querySelectorAll('.hero-inner').forEach((el) => el.style.transform = `translate3d(${cx * 6}px, ${cy * 4}px, 0)`);
+      });
+      hero.addEventListener('mouseleave', () => {
+        document.querySelectorAll('.parallax, .track-layer, .hero-inner').forEach(el => el.style.transform = '');
+      });
+    }
+
+    /* -------------------------
+       Particle canvas (soft glow)
+       ------------------------- */
+    (function () {
+      const canvas = document.getElementById('particleCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d', { alpha: true });
+      let DPR = Math.max(1, window.devicePixelRatio || 1);
+      function resize() { canvas.width = innerWidth * DPR; canvas.height = innerHeight * DPR; canvas.style.width = innerWidth + 'px'; canvas.style.height = innerHeight + 'px'; ctx.setTransform(DPR, 0, 0, DPR, 0, 0); }
+      resize();
+      const COUNT = Math.min(140, Math.floor((innerWidth * innerHeight) / 36000));
+      const parts = [];
+      function rnd(a, b) { return Math.random() * (b - a) + a; }
+      class P { constructor() { this.reset(true); } reset(init) { this.x = rnd(0, innerWidth); this.y = rnd(0, innerHeight); this.r = rnd(.6, 2.6); this.a = rnd(.02, .12); this.vx = rnd(-0.2, 0.8); this.vy = rnd(-0.05, 0.2); this.t = 0; this.life = rnd(6, 20); } update(dt) { this.t += dt; this.x += this.vx * dt * 60; this.y += this.vy * dt * 60; if (this.x < -80 || this.x > innerWidth + 80 || this.y < -80 || this.y > innerHeight + 80 || this.t > this.life) this.reset(); } draw() { const g = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.r * 8); g.addColorStop(0, `rgba(255,255,255,${this.a})`); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(this.x, this.y, this.r * 6, 0, Math.PI * 2); ctx.fill(); } }
+      for (let i = 0; i < COUNT; i++) parts.push(new P());
+      let last = performance.now();
+      function loop(now) { const dt = Math.min(0.06, (now - last) / 1000); last = now; ctx.clearRect(0, 0, canvas.width, canvas.height); for (const p of parts) { p.update(dt); p.draw(); } requestAnimationFrame(loop); }
+      requestAnimationFrame(loop);
+      window.addEventListener('resize', () => { DPR = Math.max(1, window.devicePixelRatio || 1); resize(); parts.length = 0; for (let i = 0; i < COUNT; i++) parts.push(new P()); });
+    })();
+
+    /* Respect reduced motion */
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.querySelectorAll('*').forEach(el => el.style.transition = 'none');
+    }
+  </script>
+</body>
+
+</html>

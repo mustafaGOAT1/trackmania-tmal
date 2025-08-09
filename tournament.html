@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TMAL — Tournament</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Orbitron:wght@700&display=swap"
+    rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      background: #05050a;
+      color: #fff;
+      font-family: Montserrat
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px
+    }
+
+    nav {
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03)
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 20px;
+      align-items: start;
+      margin-top: 18px
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.6)
+    }
+
+    .leaderboard {
+      list-style: none;
+      padding: 0;
+      margin: 0
+    }
+
+    .lb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.01), transparent)
+    }
+
+    .lb-place {
+      font-weight: 900;
+      width: 36px;
+      text-align: center
+    }
+
+    .lb-name {
+      flex: 1;
+      padding-left: 8px
+    }
+
+    .lb-score {
+      width: 80px;
+      text-align: right;
+      font-weight: 800
+    }
+
+    .editable {
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-weight: 700;
+      outline: none
+    }
+
+    .small {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.78)
+    }
+
+    @media (max-width:980px) {
+      .grid {
+        grid-template-columns: 1fr
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="container flex items-center justify-between py-3">
+      <a href="index.html" style="display:flex;gap:10px;align-items:center">
+        <svg width="38" height="38" viewBox="0 0 64 64">
+          <defs>
+            <linearGradient id="g3" x1="0" x2="1">
+              <stop offset="0" stop-color="#ffcc2f" />
+              <stop offset="1" stop-color="#ff6a3d" />
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="10" fill="#071017" />
+          <path d="M12 44 L28 18 L52 44 Z" fill="url(#g3)" />
+        </svg>
+        <div style="font-weight:800">TMAL</div>
+      </a>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <a href="index.html" style="color:rgba(255,255,255,0.9);text-decoration:none">Home</a>
+        <a href="campaign.html" style="color:rgba(255,255,255,0.9);text-decoration:none">Campaign</a>
+        <a href="tracks.html" style="color:rgba(255,255,255,0.9);text-decoration:none">Tracks</a>
+        <a href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener"
+          style="background:linear-gradient(90deg,#ffcc2f,#ff6a3d);padding:8px 12px;border-radius:8px;color:#071017;font-weight:700">Discord</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header style="padding:28px 0">
+      <h1 style="font-family:Orbitron;font-weight:900;font-size:28px;margin:0">Weekly TMAL Tournament</h1>
+      <p class="small" style="margin-top:8px">Every Saturday — the tournament starts two hours after Cup of the Day.
+        Multiple community tracks, live server runs and leaderboard glory.</p>
+    </header>
+
+    <section class="grid">
+      <div>
+        <div class="card">
+          <h3 style="font-weight:900">Format & Rules</h3>
+          <p style="color:rgba(255,255,255,0.86)">Our weekly tournament is simple and inclusive:</p>
+          <ul style="color:rgba(255,255,255,0.86);line-height:1.6">
+            <li>• Held every Saturday — two hours after Cup of the Day finishes.</li>
+            <li>• Multiple tracks per session (3–5). Best combined time wins.</li>
+            <li>• Open server — anyone can join. Check Discord for the server IP.</li>
+            <li>• Fair play encouraged; report cheaters in Discord.</li>
+          </ul>
+
+          <div style="margin-top:14px">
+            <a href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener"
+              style="display:inline-block;padding:10px 12px;border-radius:10px;background:linear-gradient(90deg,#ffcc2f,#ff6a3d);color:#071017;font-weight:800">Get
+              Tournament Info in Discord</a>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h4 style="font-weight:800">Map rotation (example)</h4>
+          <ol style="color:rgba(255,255,255,0.86)">
+            <li>• Desert Drift — technical lines and a risky sand shortcut</li>
+            <li>• Neon Circuit — precision braking and high speed</li>
+            <li>• Oasis Loop — medium-speed with a timing jump</li>
+          </ol>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div style="font-weight:900">Leaderboard</div>
+              <div class="small" style="color:rgba(255,255,255,0.72)">Top players this season — placeholders you can
+                edit.</div>
+            </div>
+            <button id="resetBtn"
+              style="padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.03)">Reset</button>
+          </div>
+
+          <ul id="leaderboard" class="leaderboard" style="margin-top:12px">
+            <li class="lb-row">
+              <div class="lb-place">1</div>
+              <div class="lb-name"><input class="editable" value="AboRacer"></div>
+              <div class="lb-score"><input class="editable" value="1200"></div>
+            </li>
+            <li class="lb-row">
+              <div class="lb-place">2</div>
+              <div class="lb-name"><input class="editable" value="Nour"></div>
+              <div class="lb-score"><input class="editable" value="1130"></div>
+            </li>
+            <li class="lb-row">
+              <div class="lb-place">3</div>
+              <div class="lb-name"><input class="editable" value="Fadi"></div>
+              <div class="lb-score"><input class="editable" value="980"></div>
+            </li>
+            <li class="lb-row">
+              <div class="lb-place">4</div>
+              <div class="lb-name"><input class="editable" value="Sara"></div>
+              <div class="lb-score"><input class="editable" value="910"></div>
+            </li>
+            <li class="lb-row">
+              <div class="lb-place">5</div>
+              <div class="lb-name"><input class="editable" value="Khaled"></div>
+              <div class="lb-score"><input class="editable" value="880"></div>
+            </li>
+          </ul>
+
+          <div style="margin-top:12px;display:flex;gap:8px">
+            <button id="saveBtn"
+              style="flex:1;padding:10px;border-radius:10px;background:linear-gradient(90deg,#ffcc2f,#ff6a3d);color:#071017;font-weight:800">Save
+              (local)</button>
+            <button id="exportBtn" style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.03)">Export
+              JSON</button>
+          </div>
+          <div id="status" class="small" style="margin-top:8px;color:rgba(255,255,255,0.75)"></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer style="text-align:center;padding:28px 0;color:rgba(255,255,255,0.64)">© 2025 TMAL</footer>
+
+  <script>
+    // leaderboard local save/export
+    const saveBtn = document.getElementById('saveBtn');
+    const exportBtn = document.getElementById('exportBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const status = document.getElementById('status');
+
+    function readBoard() {
+      return [...document.querySelectorAll('#leaderboard .lb-row')].map(r => {
+        return { name: r.querySelector('.lb-name input').value.trim(), score: Number(r.querySelector('.lb-score input').value) || 0 };
+      });
+    }
+    function writeBoard(data) {
+      const rows = [...document.querySelectorAll('#leaderboard .lb-row')];
+      data.forEach((d, i) => { if (rows[i]) { rows[i].querySelector('.lb-name input').value = d.name || ''; rows[i].querySelector('.lb-score input').value = d.score || 0; } });
+    }
+
+    const key = 'tmal_lb_v1';
+    if (localStorage.getItem(key)) try { writeBoard(JSON.parse(localStorage.getItem(key))); status.textContent = 'Loaded saved leaderboard.' } catch (e) { }
+
+    saveBtn.addEventListener('click', () => { localStorage.setItem(key, JSON.stringify(readBoard())); status.textContent = 'Saved locally.'; setTimeout(() => status.textContent = '', 2000); });
+    exportBtn.addEventListener('click', () => { const data = JSON.stringify(readBoard(), null, 2); const blob = new Blob([data], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'tmal_leaderboard.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url); });
+    resetBtn.addEventListener('click', () => { localStorage.removeItem(key); location.reload(); });
+
+    try { gsap.from('.card', { y: 16, opacity: 0, duration: 0.9, stagger: 0.06 }); } catch (e) { }
+  </script>
+</body>
+
+</html>
