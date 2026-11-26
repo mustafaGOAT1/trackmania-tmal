@@ -1,0 +1,43 @@
+---
+pagination:
+  data: locales
+  size: 1
+  alias: loc
+permalink: "/{{ loc.prefix }}tracks.html"
+layout: layouts/base.njk
+slug: tracks.html
+pageKey: maps
+eleventyComputed:
+  title: "{{ i18n[loc.code].maps.title }}"
+  description: "{{ i18n[loc.code].maps.description }}"
+---
+{%- set t = i18n[loc.code] -%}
+<header class="page-head">
+  <div class="wrap">
+    <span class="status">{{ t.maps.status }}</span>
+    <h1>{{ t.maps.h1 }}</h1>
+    <p class="lead">{{ t.maps.lead }}</p>
+  </div>
+</header>
+
+<section class="section" aria-labelledby="list-h">
+  <div class="wrap two-col">
+    <div>
+      <h2 id="list-h">{{ t.maps.listHeading }}</h2>
+      {%- if maps.length %}
+      <ul class="map-list">
+        {%- for m in maps %}
+        <li class="map-item"><span class="map-name">{{ m.name }}</span> <span class="muted">{{ m.author }}</span>{% if m.url %} <a class="text-link" href="{{ m.url }}" rel="noopener">{{ m.urlLabel or "Trackmania Exchange" }}</a>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+      {%- else %}
+      <p class="empty">{{ t.maps.listEmpty }}</p>
+      {%- endif %}
+    </div>
+    <aside class="panel" aria-labelledby="submit-h">
+      <h2 id="submit-h">{{ t.maps.submitHeading }}</h2>
+      <p>{{ t.maps.submitBody }}</p>
+      <a class="btn btn-primary" href="{{ site.discordInvite }}" rel="noopener">{{ t.maps.submitCta }}</a>
+    </aside>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+pagination:
+  data: locales
+  size: 1
+  alias: loc
+permalink: "/{{ loc.prefix }}campaign.html"
+layout: layouts/base.njk
+slug: campaign.html
+pageKey: campaigns
+eleventyComputed:
+  title: "{{ i18n[loc.code].campaigns.title }}"
+  description: "{{ i18n[loc.code].campaigns.description }}"
+---
+{%- set t = i18n[loc.code] -%}
+<header class="page-head">
+  <div class="wrap">
+    <span class="status">{{ t.campaigns.status }}</span>
+    <h1>{{ t.campaigns.h1 }}</h1>
+    <p class="lead">{{ t.campaigns.lead }}</p>
+  </div>
+</header>
+
+<section class="section">
+  <div class="wrap narrow">
+    <p>{{ t.campaigns.body }}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ site.discordInvite }}" rel="noopener">{{ t.campaigns.cta }}</a>
+    </div>
+    <p class="muted">{{ t.campaigns.submit }}</p>
+  </div>
+</section>

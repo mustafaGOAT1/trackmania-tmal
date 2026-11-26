@@ -1,0 +1,20 @@
+---
+permalink: /404.html
+layout: layouts/base.njk
+slug: ""
+pageKey: notfound
+noindex: true
+eleventyExcludeFromCollections: true
+---
+{%- set t = i18n.en -%}
+<header class="page-head">
+  <div class="wrap">
+    <h1>{{ t.notFound.h1 }}</h1>
+    <p class="lead">{{ t.notFound.lead }}</p>
+    <p class="lead" lang="ar" dir="rtl">{{ i18n.ar.notFound.lead }}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="/">{{ t.notFound.cta }}</a>
+      <a class="btn btn-ghost" href="/ar/" lang="ar">{{ i18n.ar.notFound.cta }}</a>
+    </div>
+  </div>
+</header>

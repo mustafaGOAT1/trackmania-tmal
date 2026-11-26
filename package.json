@@ -1,0 +1,38 @@
+{
+  "name": "trackmania-tmal",
+  "version": "2.0.0",
+  "description": "TrackMania Arab League community site (Eleventy, static, GitHub Pages)",
+  "scripts": {
+    "dev": "eleventy --serve",
+    "build": "eleventy",
+    "serve": "node scripts/serve.mjs",
+    "validate:data": "node scripts/validate-data.mjs",
+    "lint:html": "html-validate \"_site/**/*.html\"",
+    "test": "playwright test",
+    "check:invite": "node scripts/check-invite.mjs",
+    "ci": "npm run validate:data && npm run build && npm run lint:html && npm test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mustafagoat1/trackmania-tmal.git"
+  },
+  "license": "UNLICENSED",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mustafagoat1/trackmania-tmal/issues"
+  },
+  "homepage": "https://github.com/mustafagoat1/trackmania-tmal#readme",
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@axe-core/playwright": "^4.14.1",
+    "@fontsource-variable/montserrat": "^5.3.0",
+    "@fontsource-variable/noto-kufi-arabic": "^5.3.0",
+    "@fontsource-variable/orbitron": "^5.3.0",
+    "@playwright/test": "^1.65.1",
+    "html-validate": "^11.22.1"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,42 @@
+---
+pagination:
+  data: locales
+  size: 1
+  alias: loc
+permalink: "/{{ loc.prefix }}rules.html"
+layout: layouts/base.njk
+slug: rules.html
+pageKey: rules
+eleventyComputed:
+  title: "{{ i18n[loc.code].rules.title }}"
+  description: "{{ i18n[loc.code].rules.description }}"
+---
+{%- set t = i18n[loc.code] -%}
+<header class="page-head">
+  <div class="wrap">
+    <h1>{{ t.rules.h1 }}</h1>
+    <p class="lead">{{ t.rules.lead }}</p>
+  </div>
+</header>
+
+<section class="section" aria-labelledby="community-h">
+  <div class="wrap">
+    <h2 id="community-h">{{ t.rules.communityHeading }}</h2>
+    <ol class="numbered-rules">
+      {%- for r in t.rules.community %}
+      <li><strong>{{ r.k }}</strong> <span>{{ r.v }}</span></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section" id="race-rules" aria-labelledby="race-h">
+  <div class="wrap">
+    <h2 id="race-h">{{ t.rules.raceHeading }}</h2>
+    <ol class="numbered-rules">
+      {%- for r in t.rules.race %}
+      <li><strong>{{ r.k }}</strong> <span>{{ r.v }}</span></li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

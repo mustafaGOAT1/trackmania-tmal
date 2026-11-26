@@ -1,0 +1,254 @@
+{
+  "skip": "Skip to content",
+  "brandSub": "TrackMania Arab League",
+  "nav": {
+    "label": "Main",
+    "home": "Home",
+    "race": "Race night",
+    "maps": "Maps",
+    "campaigns": "Campaigns",
+    "rules": "Rules",
+    "faq": "FAQ",
+    "menu": "Menu",
+    "close": "Close menu",
+    "switchTo": "العربية",
+    "switchLabel": "اقرأ هذه الصفحة بالعربية"
+  },
+  "joinDiscord": "Join the TMAL Discord",
+  "discordShort": "Discord",
+  "opensNewTab": "(opens Discord)",
+  "discordStats": {
+    "members": "members",
+    "online": "online",
+    "asOf": "Discord count on"
+  },
+  "nextRace": {
+    "cp": "CP1",
+    "heading": "Next race",
+    "dayLabel": "Day",
+    "dayFallback": "Every Saturday",
+    "startLabel": "Start",
+    "startRule": "2 hours after Cup of the Day ends",
+    "startLocal": "Your local time",
+    "serverLabel": "Server",
+    "serverValue": "Open to everyone. IP posted in Discord",
+    "countdownLabel": "Starts in",
+    "cta": "Get the exact start time in Discord",
+    "calendar": "Add Saturday races to my calendar"
+  },
+  "footer": {
+    "about": "A community for Arabic-speaking TrackMania racers. Race nights, original maps and a crew to race with.",
+    "pages": "Pages",
+    "community": "Community",
+    "disclaimer": "Community project. Not affiliated with Ubisoft or Nadeo. Trackmania is a trademark of Ubisoft.",
+    "built": "Updated"
+  },
+  "home": {
+    "title": "TrackMania Arab League (TMAL) | Saturday races",
+    "description": "TMAL is a TrackMania community for Arabic-speaking racers: an open race every Saturday, original maps in the works, and a Discord to share PBs and find teammates.",
+    "h1": "TrackMania Arab League",
+    "lead": "The home for Arabic-speaking TrackMania racers. Race with us every Saturday, chase each other's PBs, and build maps inspired by our part of the world.",
+    "ctaSecondary": "See the race night format",
+    "formatCp": "CP2",
+    "formatHeading": "How race night works",
+    "formatIntro": "Simple on purpose, so anyone can drop in.",
+    "format": [
+      {
+        "k": "Maps",
+        "v": "3 to 5 community maps per session"
+      },
+      {
+        "k": "Scoring",
+        "v": "Best combined time wins"
+      },
+      {
+        "k": "Entry",
+        "v": "Open server, no registration for weekly races"
+      },
+      {
+        "k": "Fair play",
+        "v": "Report cheating to the admins in Discord"
+      }
+    ],
+    "formatLink": "Full format and rules",
+    "mapsCp": "CP3",
+    "mapsHeading": "TMAL Originals",
+    "mapsStatus": "In the workshop",
+    "mapsBody": "Our creators are building original maps inspired by the Middle East: desert lines, neon cities, coastal tracks. They will become the official TMAL map pool and campaigns.",
+    "mapsCta": "Submit your map in #track-submissions"
+  },
+  "race": {
+    "title": "Saturday race night | TMAL",
+    "description": "The TMAL weekly race: every Saturday, 2 hours after Cup of the Day ends. 3 to 5 community maps, best combined time wins, open to everyone.",
+    "h1": "Saturday race night",
+    "lead": "Every Saturday, two hours after Cup of the Day finishes. Join the server, drive the maps, and see where you land.",
+    "formatHeading": "Format",
+    "format": [
+      "Held every Saturday, 2 hours after Cup of the Day finishes.",
+      "3 to 5 maps per session. Best combined time wins.",
+      "Open server. Anyone can join; the server IP is posted in Discord.",
+      "No registration for weekly races. Special championship events may need sign-up in advance.",
+      "Weekly races are for fun and community. Prizes for special events are announced in advance."
+    ],
+    "resultsCp": "CP2",
+    "resultsHeading": "Results",
+    "resultsEmpty": "No results are published on the site yet. Results from each race are posted in Discord after the final map.",
+    "resultsCta": "See results in Discord",
+    "poolCp": "CP3",
+    "poolHeading": "Map pool",
+    "poolEmpty": "This week's maps are announced in Discord before the race.",
+    "rulesLink": "Read the race rules"
+  },
+  "maps": {
+    "title": "TMAL Originals: Middle East inspired TrackMania maps",
+    "description": "Original TrackMania maps by TMAL creators, inspired by the Middle East. In development; submit yours in the TMAL Discord.",
+    "h1": "TMAL Originals",
+    "status": "In development",
+    "lead": "We are building original TMAL maps inspired by the Middle East: deserts, neon cities, coastal tracks and more. They are made by community creators and will be hosted as official TMAL content.",
+    "listHeading": "Published maps",
+    "listEmpty": "No maps published yet. The first TMAL Originals will appear here.",
+    "submitHeading": "Got a map?",
+    "submitBody": "Post it in #track-submissions on Discord. Creators whose maps make it into the pool get credited here.",
+    "submitCta": "Submit in Discord"
+  },
+  "campaigns": {
+    "title": "TMAL Campaigns: curated TrackMania map playlists",
+    "description": "TMAL campaigns: curated playlists of TMAL original maps with seasonal runs and community highlights. In development.",
+    "h1": "TMAL Campaigns",
+    "status": "In development",
+    "lead": "Campaigns are curated playlists of TMAL original maps made by members. Expect seasonal runs, medals, club progression and community highlights.",
+    "body": "We are still polishing the maps and the reward system. Announcements go out in Discord first.",
+    "cta": "Get campaign news in Discord",
+    "submit": "Want to build a campaign map? Share it in Discord; creators are welcome."
+  },
+  "rules": {
+    "title": "Community and race rules | TMAL",
+    "description": "The TMAL community guidelines and race rules: respect, no cheating, sportsmanship, and how disputes are handled.",
+    "h1": "Rules",
+    "lead": "To keep TMAL a good place to race, everyone follows these. Breaking them can mean a warning, a temporary suspension or a permanent ban, depending on how serious it is.",
+    "communityHeading": "Community guidelines",
+    "community": [
+      {
+        "k": "Respect everyone",
+        "v": "Treat every member with respect, whatever their skill level or background."
+      },
+      {
+        "k": "No cheating",
+        "v": "Any cheating, hacking or exploiting game mechanics is banned."
+      },
+      {
+        "k": "Sportsmanship",
+        "v": "Win with humility, lose with grace."
+      },
+      {
+        "k": "Keep it clean",
+        "v": "Usernames, avatars and messages must be appropriate for all ages."
+      },
+      {
+        "k": "Language",
+        "v": "Arabic speakers are very welcome. Keep public channels in English so everyone can follow."
+      },
+      {
+        "k": "No spam",
+        "v": "No repeated messages or mass mentions."
+      },
+      {
+        "k": "Useful feedback",
+        "v": "When you give feedback on maps or driving, make it constructive."
+      },
+      {
+        "k": "Discord terms",
+        "v": "Follow Discord's Terms of Service and Community Guidelines."
+      }
+    ],
+    "raceHeading": "Race rules",
+    "race": [
+      {
+        "k": "Fair play",
+        "v": "Drive your own runs. Report suspected cheating to the admins in Discord."
+      },
+      {
+        "k": "Be on time",
+        "v": "Join the server before the first map starts. Late entries may not count for that map."
+      },
+      {
+        "k": "Finish every map",
+        "v": "Complete all maps in the session. A DNF (did not finish) can mean disqualification."
+      },
+      {
+        "k": "Disputes",
+        "v": "Raise any dispute with the race admins in Discord right after the race."
+      }
+    ]
+  },
+  "faq": {
+    "title": "TMAL FAQ: joining, Saturday races and maps",
+    "description": "Answers about TMAL: how to join, when races happen, registration, prizes, submitting maps, and fixing connection or lag issues.",
+    "h1": "Frequently asked questions",
+    "groups": [
+      {
+        "heading": "General",
+        "items": [
+          {
+            "q": "What is TMAL?",
+            "a": "TrackMania Arab League is a community for Arabic-speaking TrackMania players. We host a weekly race, build original maps, and give racers a friendly place to connect and improve."
+          },
+          {
+            "q": "How do I join?",
+            "a": "Join our Discord server. Everything runs from there: race announcements, the server IP and map submissions."
+          }
+        ]
+      },
+      {
+        "heading": "Races",
+        "items": [
+          {
+            "q": "When are the races?",
+            "a": "Every Saturday, starting 2 hours after Cup of the Day finishes. Exact times and server details are posted in Discord."
+          },
+          {
+            "q": "Do I need to register?",
+            "a": "Not for weekly races. Join the server at the start time. Special championship events may need sign-up in advance."
+          },
+          {
+            "q": "Are there prizes?",
+            "a": "Weekly races are for fun and community. Special events may have prizes, always announced in advance."
+          }
+        ]
+      },
+      {
+        "heading": "Maps",
+        "items": [
+          {
+            "q": "Can I submit my own map?",
+            "a": "Yes. Post it in #track-submissions on Discord."
+          },
+          {
+            "q": "What kind of maps are you looking for?",
+            "a": "All styles are welcome. We especially like maps inspired by Middle Eastern landscapes, culture and architecture."
+          }
+        ]
+      },
+      {
+        "heading": "Technical",
+        "items": [
+          {
+            "q": "I can't connect to the race server.",
+            "a": "Update TrackMania and install any required mods or packs. If it still fails, ask in Discord's support channel."
+          },
+          {
+            "q": "My game lags during races.",
+            "a": "Lower your graphics settings and close background apps. A stable connection matters most for competitive play."
+          }
+        ]
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Page not found | TMAL",
+    "description": "This page does not exist.",
+    "h1": "Wrong way",
+    "lead": "This page does not exist. It may have moved when the site was rebuilt.",
+    "cta": "Back to the start line"
+  }
+}

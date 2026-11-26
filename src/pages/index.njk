@@ -1,0 +1,89 @@
+---
+pagination:
+  data: locales
+  size: 1
+  alias: loc
+permalink: "/{{ loc.prefix }}"
+layout: layouts/base.njk
+slug: ""
+pageKey: home
+eleventyComputed:
+  title: "{{ i18n[loc.code].home.title }}"
+  description: "{{ i18n[loc.code].home.description }}"
+---
+{%- set t = i18n[loc.code] -%}
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>{{ t.home.h1 }} <span class="h1-tag" lang="en">TMAL</span></h1>
+      <p class="lead">{{ t.home.lead }}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="{{ site.discordInvite }}" rel="noopener">{{ t.joinDiscord }}</a>
+        <a class="btn btn-ghost" href="/{{ loc.prefix }}tournament.html">{{ t.home.ctaSecondary }}</a>
+      </div>
+      {%- if discord.ok %}
+      <p class="discord-count">
+        <span class="chip"><strong>{{ discord.members | num(loc.code) }}</strong> {{ t.discordStats.members }}</span>
+        <span class="chip chip-live"><strong>{{ discord.online | num(loc.code) }}</strong> {{ t.discordStats.online }}</span>
+        <small>{{ t.discordStats.asOf }} <time datetime="{{ discord.fetchedAt | isoDate }}">{{ discord.fetchedAt | dateLong(loc.code) }}</time></small>
+      </p>
+      {%- endif %}
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <svg class="racing-line" viewBox="0 0 480 380" focusable="false">
+        <path id="line-{{ loc.code }}" class="track-surface" d="M10 330 C 110 330 130 230 210 215 S 350 245 375 160 S 410 50 470 45"/>
+        <path class="track-centre" d="M10 330 C 110 330 130 230 210 215 S 350 245 375 160 S 410 50 470 45"/>
+        <g class="gate" transform="translate(222 213)"><rect x="-4" y="-34" width="6" height="22" rx="1"/><rect x="-4" y="12" width="6" height="22" rx="1"/><text x="10" y="-22">CP</text></g>
+        <g class="gate gate-finish" transform="translate(458 46)"><rect x="-3" y="-30" width="6" height="18" rx="1"/><rect x="-3" y="12" width="6" height="18" rx="1"/></g>
+        <g class="car car-static" transform="translate(292 229) rotate(8)"><rect x="-11" y="-6" width="22" height="12" rx="3"/></g>
+        <g class="car car-anim">
+          <rect x="-11" y="-6" width="22" height="12" rx="3"/>
+          <animateMotion class="car-motion" dur="6s" repeatCount="indefinite" rotate="auto" begin="indefinite"><mpath href="#line-{{ loc.code }}"/></animateMotion>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+{% include "partials/next-race.njk" %}
+
+<section class="section format" aria-labelledby="format-h">
+  <div class="wrap format-grid">
+    <div class="section-head">
+      <span class="cp" lang="en">{{ t.home.formatCp }}</span>
+      <h2 id="format-h">{{ t.home.formatHeading }}</h2>
+      <p class="muted">{{ t.home.formatIntro }}</p>
+      <a class="text-link" href="/{{ loc.prefix }}tournament.html">{{ t.home.formatLink }}</a>
+    </div>
+    <dl class="facts">
+      {%- for f in t.home.format %}
+      <div class="fact"><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div>
+      {%- endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="section maps-teaser" aria-labelledby="maps-h">
+  <div class="wrap">
+    <div class="panel panel-status">
+      <div class="section-head">
+        <span class="cp" lang="en">{{ t.home.mapsCp }}</span>
+        <h2 id="maps-h">{{ t.home.mapsHeading }}</h2>
+        <span class="status">{{ t.home.mapsStatus }}</span>
+      </div>
+      <p>{{ t.home.mapsBody }}</p>
+      <a class="btn btn-ghost" href="{{ site.discordInvite }}" rel="noopener">{{ t.home.mapsCta }}</a>
+    </div>
+  </div>
+</section>
+
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "SportsOrganization",
+  "name": site.name,
+  "alternateName": "TMAL",
+  "url": site.url + "/",
+  "logo": site.url + "/assets/og/tmal-og.png",
+  "sport": "Trackmania",
+  "sameAs": [site.discordInvite]
+} | dump | safe }}</script>

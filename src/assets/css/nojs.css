@@ -1,0 +1,5 @@
+/* Loaded only inside <noscript>: show the full nav on small screens, since the toggle needs JS. */
+@media (max-width: 899px) {
+  .site-nav { display: flex; }
+  .menu-toggle { display: none; }
+}

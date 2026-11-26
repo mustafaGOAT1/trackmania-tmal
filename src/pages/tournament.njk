@@ -1,0 +1,55 @@
+---
+pagination:
+  data: locales
+  size: 1
+  alias: loc
+permalink: "/{{ loc.prefix }}tournament.html"
+layout: layouts/base.njk
+slug: tournament.html
+pageKey: race
+eleventyComputed:
+  title: "{{ i18n[loc.code].race.title }}"
+  description: "{{ i18n[loc.code].race.description }}"
+---
+{%- set t = i18n[loc.code] -%}
+<header class="page-head">
+  <div class="wrap">
+    <h1>{{ t.race.h1 }}</h1>
+    <p class="lead">{{ t.race.lead }}</p>
+  </div>
+</header>
+
+{% include "partials/next-race.njk" %}
+
+<section class="section" aria-labelledby="format-h">
+  <div class="wrap two-col">
+    <div>
+      <h2 id="format-h">{{ t.race.formatHeading }}</h2>
+      <ol class="rule-list">
+        {%- for line in t.race.format %}
+        <li>{{ line }}</li>
+        {%- endfor %}
+      </ol>
+      <a class="text-link" href="/{{ loc.prefix }}rules.html">{{ t.race.rulesLink }}</a>
+    </div>
+    <div class="stack">
+      <section class="panel" aria-labelledby="results-h">
+        <div class="section-head"><span class="cp" lang="en">{{ t.race.resultsCp }}</span><h2 id="results-h">{{ t.race.resultsHeading }}</h2></div>
+        {%- if results.length %}
+        <ol class="results">
+          {%- for r in results | reverse %}
+          <li><span class="results-date">{{ r.date | dateLong(loc.code) }}</span> <span>{{ r.winner }}</span></li>
+          {%- endfor %}
+        </ol>
+        {%- else %}
+        <p class="empty">{{ t.race.resultsEmpty }}</p>
+        <a class="btn btn-ghost" href="{{ site.discordInvite }}" rel="noopener">{{ t.race.resultsCta }}</a>
+        {%- endif %}
+      </section>
+      <section class="panel" aria-labelledby="pool-h">
+        <div class="section-head"><span class="cp" lang="en">{{ t.race.poolCp }}</span><h2 id="pool-h">{{ t.race.poolHeading }}</h2></div>
+        <p class="empty">{{ t.race.poolEmpty }}</p>
+      </section>
+    </div>
+  </div>
+</section>

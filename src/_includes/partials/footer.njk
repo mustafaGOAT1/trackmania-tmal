@@ -1,0 +1,30 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-about">
+      <a class="brand" href="/{{ loc.prefix }}">
+        {%- set logoId = "f" %}{% include "partials/logo.njk" %}
+        <span class="brand-text"><span class="brand-name" lang="en">TMAL</span><span class="brand-sub">{{ t.brandSub }}</span></span>
+      </a>
+      <p>{{ t.footer.about }}</p>
+    </div>
+    <nav class="footer-links" aria-label="{{ t.footer.pages }}">
+      <h2 class="footer-heading">{{ t.footer.pages }}</h2>
+      <ul>
+        {%- for item in nav %}
+        <li><a href="/{{ loc.prefix }}{{ item.slug }}">{{ t.nav[item.key] }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <div class="footer-links">
+      <h2 class="footer-heading">{{ t.footer.community }}</h2>
+      <ul>
+        <li><a href="{{ site.discordInvite }}" rel="noopener">{{ t.joinDiscord }}</a></li>
+        <li><a href="/{{ other.prefix }}{{ slug }}" hreflang="{{ other.code }}" lang="{{ other.code }}">{{ t.nav.switchTo }}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-base">
+    <p>{{ t.footer.disclaimer }}</p>
+    <p>© {{ site.year }} <span lang="en">TrackMania Arab League</span> · {{ t.footer.built }} <time datetime="{{ site.buildTime | isoDate }}">{{ site.buildTime | dateLong(loc.code) }}</time></p>
+  </div>
+</footer>

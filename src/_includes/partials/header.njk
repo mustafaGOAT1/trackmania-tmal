@@ -1,0 +1,23 @@
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/{{ loc.prefix }}">
+      {%- set logoId = "h" %}{% include "partials/logo.njk" %}
+      <span class="brand-text"><span class="brand-name" lang="en">TMAL</span><span class="brand-sub">{{ t.brandSub }}</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-label-open="{{ t.nav.menu }}" data-label-close="{{ t.nav.close }}">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="menu-toggle-label">{{ t.nav.menu }}</span>
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="{{ t.nav.label }}">
+      <ul class="nav-list">
+        {%- for item in nav %}
+        <li><a href="/{{ loc.prefix }}{{ item.slug }}"{% if item.slug == slug %} aria-current="page"{% endif %}>{{ t.nav[item.key] }}</a></li>
+        {%- endfor %}
+      </ul>
+      <div class="nav-actions">
+        <a class="lang-switch" href="/{{ other.prefix }}{{ slug }}" hreflang="{{ other.code }}" lang="{{ other.code }}" title="{{ t.nav.switchLabel }}">{{ t.nav.switchTo }}</a>
+        <a class="btn btn-primary btn-compact" href="{{ site.discordInvite }}" rel="noopener">{{ t.discordShort }}</a>
+      </div>
+    </nav>
+  </div>
+</header>

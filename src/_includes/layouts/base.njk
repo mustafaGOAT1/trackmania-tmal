@@ -1,0 +1,53 @@
+{%- set t = i18n[loc.code] -%}
+{%- set other = locales[1] if loc.code == "en" else locales[0] -%}
+{%- set canonical = site.url + "/" + loc.prefix + slug -%}
+<!doctype html>
+<html lang="{{ loc.code }}" dir="{{ loc.dir }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>{{ title }}</title>
+<meta name="description" content="{{ description }}">
+{%- if noindex %}
+<meta name="robots" content="noindex">
+{%- else %}
+<link rel="canonical" href="{{ canonical }}">
+<link rel="alternate" hreflang="en" href="{{ site.url }}/{{ slug }}">
+<link rel="alternate" hreflang="ar" href="{{ site.url }}/ar/{{ slug }}">
+<link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ slug }}">
+{%- endif %}
+<meta name="theme-color" content="#0b0d10">
+<meta name="color-scheme" content="dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.name }} (TMAL)">
+<meta property="og:title" content="{{ title }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:locale" content="{{ loc.ogLocale }}">
+<meta property="og:locale:alternate" content="{{ other.ogLocale }}">
+<meta property="og:image" content="{{ site.url }}/assets/og/tmal-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TMAL, TrackMania Arab League">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/{{ 'noto-kufi-arabic' if loc.code == 'ar' else 'montserrat' }}.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="module" src="/assets/js/site.js"></script>
+<noscript><link rel="stylesheet" href="/assets/css/nojs.css"></noscript>
+{%- if jsonld %}
+<script type="application/ld+json">{{ jsonld | dump | safe }}</script>
+{%- endif %}
+</head>
+<body data-page="{{ pageKey }}">
+<a class="skip-link" href="#main">{{ t.skip }}</a>
+{% include "partials/header.njk" %}
+<main id="main" tabindex="-1">
+{{ content | safe }}
+</main>
+{% include "partials/footer.njk" %}
+</body>
+</html>

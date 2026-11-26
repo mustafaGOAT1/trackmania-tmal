@@ -1,0 +1,36 @@
+{#- "Next race" timing strip. Static text works without JS; site.js fills in the real next Saturday
+    (and, when site.race.startUtc is set, the local start time + countdown). -#}
+<section class="race-strip" aria-labelledby="next-race-h" data-next-race data-lang="{{ loc.code }}"{% if site.race.startUtc %} data-start-utc="{{ site.race.startUtc }}"{% endif %}>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="cp" lang="en">{{ t.nextRace.cp }}</span>
+      <h2 id="next-race-h">{{ t.nextRace.heading }}</h2>
+    </div>
+    <dl class="splits">
+      <div class="split">
+        <dt>{{ t.nextRace.dayLabel }}</dt>
+        <dd data-next-day>{{ t.nextRace.dayFallback }}</dd>
+      </div>
+      <div class="split">
+        <dt>{{ t.nextRace.startLabel }}</dt>
+        <dd data-next-start>{{ t.nextRace.startRule }}</dd>
+      </div>
+      {%- if site.race.startUtc %}
+      <div class="split split-live" data-countdown-wrap hidden>
+        <dt>{{ t.nextRace.countdownLabel }}</dt>
+        <dd data-countdown aria-live="off"></dd>
+      </div>
+      {%- endif %}
+      <div class="split">
+        <dt>{{ t.nextRace.serverLabel }}</dt>
+        <dd>{{ t.nextRace.serverValue }}</dd>
+      </div>
+    </dl>
+    <div class="actions">
+      <a class="btn btn-ghost" href="{{ site.discordInvite }}" rel="noopener">{{ t.nextRace.cta }}</a>
+      {%- if site.race.startUtc %}
+      <a class="btn btn-ghost" href="/tmal-saturday-race.ics" download>{{ t.nextRace.calendar }}</a>
+      {%- endif %}
+    </div>
+  </div>
+</section>
