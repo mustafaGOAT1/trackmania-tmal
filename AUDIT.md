@@ -201,7 +201,14 @@ Lighthouse 12, mobile profile, local build served like GitHub Pages:
 | campaign | 76 → 100 | 100 → 100 | 96 → 100 | 90 → 100 | 3.8s → 1.4s | 0 |
 | faq (new) | 100 | 100 | 100 | 100 | 1.4s | 0 |
 
-Before = live site; after = local build (no real network latency, Lighthouse simulated throttling). Re-run against the live URL after deploy.
+Before = live site; after = local build. Re-checked on the live site after the first deploy (2026-11-26):
+
+| Live page | Perf | A11y | BP | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| / | 99 | 100 | 100 | 100 | 1.1s | 0.018 |
+| /ar/ | 97 | 100 | 100 | 100 | 1.2s | 0 |
+| /tournament.html | 100 | 100 | 100 | 100 | 1.4s | 0 |
+| /tracks.html | 100 | 100 | 100 | 100 | 1.1s | 0 |
 
 Tests: 96 Playwright tests pass (axe WCAG 2.2 A/AA on 12 pages, no horizontal scroll at 320/375/768/1440, links, menu, RTL, motion). html-validate clean. `npm audit`: 0 vulnerabilities.
 
