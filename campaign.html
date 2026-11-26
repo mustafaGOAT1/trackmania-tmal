@@ -239,20 +239,22 @@ nav{
 .footer-links a:hover::after {
   width: 100%;
 }
+/* Visible keyboard focus (WCAG 2.4.7) */
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-a); outline-offset: 3px; }
 </style>
 </head>
 <body>
 <nav>
-  <div class="container" style="display:flex;align-items:center;justify-content:space-between;padding:12px 0">
+  <div class="container" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 0">
     <a href="index.html" class="logo" style="text-decoration:none;color:inherit">
       <svg width="38" height="38" viewBox="0 0 64 64"><defs><linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#ffcc2f"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs><rect width="64" height="64" rx="10" fill="#071017"/><path d="M12 44 L28 18 L52 44 Z" fill="url(#g1)"/></svg>
       <div style="margin-left:8px"><div style="font-weight:800">TMAL</div><div style="font-size:11px;color:rgba(255,255,255,0.6)">TrackMania Arab League</div></div>
     </a>
-    <div style="display:flex;gap:10px;align-items:center">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
       <a href="index.html" style="color:rgba(255,255,255,0.9);text-decoration:none;transition:all 0.3s ease">Home</a>
       <a href="tracks.html" style="color:rgba(255,255,255,0.9);text-decoration:none;transition:all 0.3s ease">Tracks</a>
       <a href="tournament.html" style="color:rgba(255,255,255,0.9);text-decoration:none;transition:all 0.3s ease">Tournament</a>
-      <a href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener" style="background:linear-gradient(90deg,#ffcc2f,#ff6a3d);padding:8px 12px;border-radius:8px;color:#071017;font-weight:700;transition:all 0.3s ease">Discord</a>
+      <a href="https://discord.gg/VKwdUszhFF" target="_blank" rel="noopener" style="background:linear-gradient(90deg,#ffcc2f,#ff6a3d);padding:8px 12px;border-radius:8px;color:#071017;font-weight:700;transition:all 0.3s ease">Discord</a>
     </div>
   </div>
 </nav>
@@ -262,30 +264,9 @@ nav{
     <h1 class="title">TMAL Campaigns — Coming Soon</h1>
     <p class="desc">Campaigns are curated playlists of TMAL original tracks created by members. Expect seasonal runs, medals, club progression and community highlights. Right now the campaigns are in development — we're polishing tracks and reward systems to make it premium.</p>
     
-    <a class="big-btn" href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener">Get updates on Discord</a>
+    <a class="big-btn" href="https://discord.gg/VKwdUszhFF" target="_blank" rel="noopener">Get updates on Discord</a>
     <div class="small">Want to submit a campaign map? Share it in the Discord — creators are welcome.</div>
     
-    <h2 style="font-family: Orbitron, sans-serif; font-weight: 700; margin-top: 40px; margin-bottom: 20px; color: white;">Featured Campaign Creators</h2>
-    <div class="creator-grid">
-      <div class="creator-card">
-        <div class="creator-avatar">AK</div>
-        <div class="creator-name">Ahmed Khalid</div>
-        <div class="creator-role">Lead Track Designer</div>
-        <div class="creator-desc">Creating technical desert tracks with challenging shortcuts</div>
-      </div>
-      <div class="creator-card">
-        <div class="creator-avatar">MY</div>
-        <div class="creator-name">Mohammed Youssef</div>
-        <div class="creator-role">Campaign Director</div>
-        <div class="creator-desc">Designing narrative-driven campaigns with progressive difficulty</div>
-      </div>
-      <div class="creator-card">
-        <div class="creator-avatar">FH</div>
-        <div class="creator-name">Fadi Hassan</div>
-        <div class="creator-role">Environment Artist</div>
-        <div class="creator-desc">Building immersive Middle Eastern-inspired environments</div>
-      </div>
-    </div>
   </div>
 </main>
 <footer class="footer">

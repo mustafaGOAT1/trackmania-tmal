@@ -354,20 +354,22 @@ nav{
 .remove-creator:hover {
   background: rgba(255,106,61,0.4);
 }
+/* Visible keyboard focus (WCAG 2.4.7) */
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent-a); outline-offset: 3px; }
 </style>
 </head>
 <body>
 <nav>
-  <div class="container" style="display:flex;align-items:center;justify-content:space-between;padding:12px 0">
+  <div class="container" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:12px 0">
     <a href="index.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit">
       <svg width="38" height="38" viewBox="0 0 64 64"><defs><linearGradient id="g2" x1="0" x2="1"><stop offset="0" stop-color="#ffcc2f"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs><rect width="64" height="64" rx="10" fill="#071017"/><path d="M12 44 L28 18 L52 44 Z" fill="url(#g2)"/></svg>
       <div style="margin-left:8px"><div style="font-weight:800">TMAL</div><div style="font-size:11px;color:rgba(255,255,255,0.6)">TrackMania Arab League</div></div>
     </a>
-    <div style="display:flex;gap:10px;align-items:center">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
       <a href="index.html" style="color:rgba(255,255,255,0.9);text-decoration:none;transition:all 0.3s ease">Home</a>
       <a href="campaign.html" style="color:rgba(255,255,255,0.9);text-decoration:none;transition:all 0.3s ease">Campaign</a>
       <a href="tournament.html" style="color:rgba(255,255,255,0.9);text-decoration:none;transition:all 0.3s ease">Tournament</a>
-      <a href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener" style="background:linear-gradient(90deg,#ffcc2f,#ff6a3d);padding:8px 12px;border-radius:8px;color:#071017;font-weight:700;transition:all 0.3s ease">Discord</a>
+      <a href="https://discord.gg/VKwdUszhFF" target="_blank" rel="noopener" style="background:linear-gradient(90deg,#ffcc2f,#ff6a3d);padding:8px 12px;border-radius:8px;color:#071017;font-weight:700;transition:all 0.3s ease">Discord</a>
     </div>
   </div>
 </nav>
@@ -376,51 +378,9 @@ nav{
     <div class="badge">TRACKS</div>
     <h1 class="title">TMAL Originals — Coming Soon</h1>
     <p style="color:rgba(255,255,255,0.88);margin-top:10px;line-height:1.6">We are building original TMAL maps inspired by the Middle East — deserts, neon cities, coastal tracks and more. These are creator-made tracks by our community and will be hosted as official TMAL content.</p>
-    <a class="cta" href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener">Get updates on Discord</a>
+    <a class="cta" href="https://discord.gg/VKwdUszhFF" target="_blank" rel="noopener">Get updates on Discord</a>
     <div class="small">Want to submit a map? Post it on Discord under #track-submissions — creators will be featured.</div>
     
-    <div class="creator-showcase">
-      <h2 style="font-family: Orbitron, sans-serif; font-weight: 700; color: white;">Featured Track Creators</h2>
-      
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
-        <div class="small" style="color:rgba(255,255,255,0.72)">Edit and save changes to creators.</div>
-        <button id="resetCreators" style="padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);transition:all 0.3s ease">Reset</button>
-      </div>
-      
-      <div class="creator-grid" id="creatorsGrid">
-        <div class="creator-card">
-          <button class="remove-creator"><i class="fas fa-times"></i></button>
-          <div class="creator-avatar">AK</div>
-          <div class="creator-name"><input class="editable" value="Ahmed Khalid"></div>
-          <div class="creator-tracks"><input class="editable" value="12 Tracks"></div>
-          <div class="creator-bio"><input class="editable" value="Specializes in desert-themed technical tracks with challenging shortcuts"></div>
-        </div>
-        <div class="creator-card">
-          <button class="remove-creator"><i class="fas fa-times"></i></button>
-          <div class="creator-avatar">MY</div>
-          <div class="creator-name"><input class="editable" value="Mohammed Youssef"></div>
-          <div class="creator-tracks"><input class="editable" value="8 Tracks"></div>
-          <div class="creator-bio"><input class="editable" value="Creates high-speed city circuits with precision braking challenges"></div>
-        </div>
-        <div class="creator-card">
-          <button class="remove-creator"><i class="fas fa-times"></i></button>
-          <div class="creator-avatar">FH</div>
-          <div class="creator-name"><input class="editable" value="Fadi Hassan"></div>
-          <div class="creator-tracks"><input class="editable" value="15 Tracks"></div>
-          <div class="creator-bio"><input class="editable" value="Designs scenic tracks with natural obstacles and elevation changes"></div>
-        </div>
-      </div>
-      
-      <button id="addCreator" class="add-creator"><i class="fas fa-plus"></i> Add Creator</button>
-      
-      <div class="edit-section">
-        <div class="edit-controls">
-          <button id="saveCreators" class="btn btn-primary" style="flex:1;">Save (local)</button>
-          <button id="exportCreators" class="btn btn-ghost">Export JSON</button>
-        </div>
-        <div id="creatorsStatus" class="small" style="margin-top:8px;color:rgba(255,255,255,0.75)"></div>
-      </div>
-    </div>
   </div>
 </main>
 <footer class="footer">
@@ -435,124 +395,5 @@ nav{
     </div>
   </div>
 </footer>
-<script>
-  // Creators functionality
-  const saveCreatorsBtn = document.getElementById('saveCreators');
-  const exportCreatorsBtn = document.getElementById('exportCreators');
-  const resetCreatorsBtn = document.getElementById('resetCreators');
-  const addCreatorBtn = document.getElementById('addCreator');
-  const creatorsStatus = document.getElementById('creatorsStatus');
-  const creatorsGrid = document.getElementById('creatorsGrid');
-  
-  function readCreators() {
-    return [...creatorsGrid.querySelectorAll('.creator-card')].map(card => {
-      const initials = card.querySelector('.creator-avatar').textContent.trim();
-      return {
-        initials: initials,
-        name: card.querySelector('.creator-name input').value.trim(),
-        tracks: card.querySelector('.creator-tracks input').value.trim(),
-        bio: card.querySelector('.creator-bio input').value.trim()
-      };
-    });
-  }
-  
-  function writeCreators(data) {
-    creatorsGrid.innerHTML = '';
-    data.forEach(creator => {
-      const creatorCard = document.createElement('div');
-      creatorCard.className = 'creator-card';
-      creatorCard.innerHTML = `
-        <button class="remove-creator"><i class="fas fa-times"></i></button>
-        <div class="creator-avatar">${creator.initials}</div>
-        <div class="creator-name"><input class="editable" value="${creator.name}"></div>
-        <div class="creator-tracks"><input class="editable" value="${creator.tracks}"></div>
-        <div class="creator-bio"><input class="editable" value="${creator.bio}"></div>
-      `;
-      creatorsGrid.appendChild(creatorCard);
-      
-      // Add event listener to remove button
-      creatorCard.querySelector('.remove-creator').addEventListener('click', function() {
-        creatorCard.remove();
-      });
-    });
-  }
-  
-  function addCreatorItem(initials = '', name = '', tracks = '', bio = '') {
-    const creatorCard = document.createElement('div');
-    creatorCard.className = 'creator-card';
-    creatorCard.innerHTML = `
-      <button class="remove-creator"><i class="fas fa-times"></i></button>
-      <div class="creator-avatar">${initials}</div>
-      <div class="creator-name"><input class="editable" value="${name}" placeholder="Name"></div>
-      <div class="creator-tracks"><input class="editable" value="${tracks}" placeholder="Tracks count"></div>
-      <div class="creator-bio"><input class="editable" value="${bio}" placeholder="Bio"></div>
-    `;
-    creatorsGrid.appendChild(creatorCard);
-    
-    // Add event listener to remove button
-    creatorCard.querySelector('.remove-creator').addEventListener('click', function() {
-      creatorCard.remove();
-    });
-  }
-  
-  const creatorsKey = 'tmal_track_creators_v1';
-  const defaultCreators = [
-    { initials: 'AK', name: 'Ahmed Khalid', tracks: '12 Tracks', bio: 'Specializes in desert-themed technical tracks with challenging shortcuts' },
-    { initials: 'MY', name: 'Mohammed Youssef', tracks: '8 Tracks', bio: 'Creates high-speed city circuits with precision braking challenges' },
-    { initials: 'FH', name: 'Fadi Hassan', tracks: '15 Tracks', bio: 'Designs scenic tracks with natural obstacles and elevation changes' }
-  ];
-  
-  if (localStorage.getItem(creatorsKey)) {
-    try { 
-      writeCreators(JSON.parse(localStorage.getItem(creatorsKey))); 
-      creatorsStatus.textContent = 'Loaded saved creators.'; 
-      setTimeout(() => creatorsStatus.textContent = '', 2000); 
-    } catch(e) {}
-  } else {
-    writeCreators(defaultCreators);
-  }
-  
-  // Add event listeners to existing remove buttons
-  document.querySelectorAll('.remove-creator').forEach(button => {
-    button.addEventListener('click', function() {
-      this.closest('.creator-card').remove();
-    });
-  });
-  
-  addCreatorBtn.addEventListener('click', () => {
-    const initials = prompt('Enter creator initials (2 characters):', 'AB');
-    if (initials && initials.length === 2) {
-      addCreatorItem(initials);
-    }
-  });
-  
-  saveCreatorsBtn.addEventListener('click', () => { 
-    localStorage.setItem(creatorsKey, JSON.stringify(readCreators())); 
-    creatorsStatus.textContent = 'Saved locally.'; 
-    setTimeout(() => creatorsStatus.textContent = '', 2000); 
-  });
-  
-  exportCreatorsBtn.addEventListener('click', () => { 
-    const data = JSON.stringify(readCreators(), null, 2); 
-    const blob = new Blob([data], { type: 'application/json' }); 
-    const url = URL.createObjectURL(blob); 
-    const a = document.createElement('a'); 
-    a.href = url; 
-    a.download = 'tmal_track_creators.json'; 
-    document.body.appendChild(a); 
-    a.click(); 
-    a.remove(); 
-    URL.revokeObjectURL(url); 
-  });
-  
-  resetCreatorsBtn.addEventListener('click', () => { 
-    if (confirm('Are you sure you want to reset the creators to default values?')) {
-      localStorage.removeItem(creatorsKey); 
-      writeCreators(defaultCreators);
-      creatorsStatus.textContent = 'Reset to default creators.'; 
-      setTimeout(() => creatorsStatus.textContent = '', 2000);
-    }
-  });
-</script>
 </body>
 </html>

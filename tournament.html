@@ -292,20 +292,25 @@ nav{
 .add-track:hover {
   background: rgba(255,204,47,0.4);
 }
+/* Visible keyboard focus (WCAG 2.4.7) */
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 3px solid var(--accent-a);
+  outline-offset: 3px;
+}
 </style>
 </head>
 <body>
 <nav>
-  <div class="container flex items-center justify-between py-3">
+  <div class="container flex flex-wrap items-center justify-between gap-2 py-3">
     <a href="index.html" style="display:flex;gap:10px;align-items:center">
       <svg width="38" height="38" viewBox="0 0 64 64"><defs><linearGradient id="g3" x1="0" x2="1"><stop offset="0" stop-color="#ffcc2f"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs><rect width="64" height="64" rx="10" fill="#071017"/><path d="M12 44 L28 18 L52 44 Z" fill="url(#g3)"/></svg>
       <div style="font-weight:800">TMAL</div>
     </a>
-    <div style="display:flex;gap:10px;align-items:center">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
       <a href="index.html" style="color:rgba(255,255,255,0.9);text-decoration:none;transition:all 0.3s ease">Home</a>
       <a href="campaign.html" style="color:rgba(255,255,255,0.9);text-decoration:none;transition:all 0.3s ease">Campaign</a>
       <a href="tracks.html" style="color:rgba(255,255,255,0.9);text-decoration:none;transition:all 0.3s ease">Tracks</a>
-      <a href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener" style="background:linear-gradient(90deg,#ffcc2f,#ff6a3d);padding:8px 12px;border-radius:8px;color:#071017;font-weight:700;transition:all 0.3s ease">Discord</a>
+      <a href="https://discord.gg/VKwdUszhFF" target="_blank" rel="noopener" style="background:linear-gradient(90deg,#ffcc2f,#ff6a3d);padding:8px 12px;border-radius:8px;color:#071017;font-weight:700;transition:all 0.3s ease">Discord</a>
     </div>
   </div>
 </nav>
@@ -327,102 +332,18 @@ nav{
           <li>Fair play encouraged; report cheaters in Discord.</li>
         </ul>
         <div style="margin-top:20px">
-          <a href="https://discord.gg/D2GmNakGW3" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-block;padding:10px 12px;border-radius:10px;">Get Tournament Info in Discord</a>
+          <a href="https://discord.gg/VKwdUszhFF" target="_blank" rel="noopener" class="btn btn-primary" style="display:inline-block;padding:10px 12px;border-radius:10px;">Get Tournament Info in Discord</a>
         </div>
       </div>
       
-      <div class="card" style="margin-top:16px">
-        <h4 style="font-weight:800; color: white; margin-bottom: 15px;">Tournament Schedule</h4>
-        <div class="schedule-card">
-          <div class="schedule-date"><i class="far fa-calendar"></i> Saturday, Oct 15 • 18:00 GMT</div>
-          <h3 class="schedule-title">Weekly Tournament #12</h3>
-          <p style="color:rgba(255,255,255,0.86)">5 tracks from different creators. Desert Drift, Neon Circuit, Oasis Loop, Sandstorm, and Mountain Pass.</p>
-        </div>
-        <div class="schedule-card">
-          <div class="schedule-date"><i class="far fa-calendar"></i> Saturday, Oct 22 • 18:00 GMT</div>
-          <h3 class="schedule-title">Weekly Tournament #13</h3>
-          <p style="color:rgba(255,255,255,0.86)">Special Halloween themed tracks. Spooky atmosphere with challenging obstacles.</p>
-        </div>
-      </div>
     </div>
     
     <aside>
       <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
-          <div>
-            <div style="font-weight:900; color: white;">Leaderboard</div>
-            <div class="small" style="color:rgba(255,255,255,0.72)">Top players this season — edit and save changes.</div>
-          </div>
-          <button id="resetLeaderboard" style="padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);transition:all 0.3s ease">Reset</button>
-        </div>
-        <ul id="leaderboard" class="leaderboard" style="margin-top:12px">
-          <li class="lb-row"><div class="lb-place">1</div><div class="lb-name"><input class="editable" value="AboRacer"></div><div class="lb-score"><input class="editable" value="1200"></div></li>
-          <li class="lb-row"><div class="lb-place">2</div><div class="lb-name"><input class="editable" value="Nour"></div><div class="lb-score"><input class="editable" value="1130"></div></li>
-          <li class="lb-row"><div class="lb-place">3</div><div class="lb-name"><input class="editable" value="Fadi"></div><div class="lb-score"><input class="editable" value="980"></div></li>
-          <li class="lb-row"><div class="lb-place">4</div><div class="lb-name"><input class="editable" value="Sara"></div><div class="lb-score"><input class="editable" value="910"></div></li>
-          <li class="lb-row"><div class="lb-place">5</div><div class="lb-name"><input class="editable" value="Khaled"></div><div class="lb-score"><input class="editable" value="880"></div></li>
-        </ul>
-        <div class="edit-section">
-          <div class="edit-controls">
-            <button id="saveLeaderboard" class="btn btn-primary" style="flex:1;">Save (local)</button>
-            <button id="exportLeaderboard" class="btn btn-ghost">Export JSON</button>
-          </div>
-          <div id="leaderboardStatus" class="small" style="margin-top:8px;color:rgba(255,255,255,0.75)"></div>
-        </div>
-      </div>
-      
-      <div class="card" style="margin-top: 20px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px">
-          <div>
-            <h3 style="font-weight:900; color: white;">Map rotation</h3>
-            <div class="small" style="color:rgba(255,255,255,0.72)">Example tracks — edit and save changes.</div>
-          </div>
-          <button id="resetTracks" style="padding:6px 8px;border-radius:8px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);transition:all 0.3s ease">Reset</button>
-        </div>
-        <div id="tracksList">
-          <div class="track-item">
-            <div class="track-number">1.</div>
-            <div style="flex:1;">
-              <input class="editable" value="Desert Drift" style="font-weight: 600; color: var(--accent-a);">
-              <div class="track-desc"><input class="editable" value="technical lines and a risky sand shortcut" style="width: 100%; font-size: 14px;"></div>
-            </div>
-          </div>
-          <div class="track-item">
-            <div class="track-number">2.</div>
-            <div style="flex:1;">
-              <input class="editable" value="Neon Circuit" style="font-weight: 600; color: var(--accent-a);">
-              <div class="track-desc"><input class="editable" value="precision braking and high speed" style="width: 100%; font-size: 14px;"></div>
-            </div>
-          </div>
-          <div class="track-item">
-            <div class="track-number">3.</div>
-            <div style="flex:1;">
-              <input class="editable" value="Oasis Loop" style="font-weight: 600; color: var(--accent-a);">
-              <div class="track-desc"><input class="editable" value="medium-speed with a timing jump" style="width: 100%; font-size: 14px;"></div>
-            </div>
-          </div>
-          <div class="track-item">
-            <div class="track-number">4.</div>
-            <div style="flex:1;">
-              <input class="editable" value="Sandstorm" style="font-weight: 600; color: var(--accent-a);">
-              <div class="track-desc"><input class="editable" value="visibility challenges and tight corners" style="width: 100%; font-size: 14px;"></div>
-            </div>
-          </div>
-          <div class="track-item">
-            <div class="track-number">5.</div>
-            <div style="flex:1;">
-              <input class="editable" value="Mountain Pass" style="font-weight: 600; color: var(--accent-a);">
-              <div class="track-desc"><input class="editable" value="elevation changes and sharp turns" style="width: 100%; font-size: 14px;"></div>
-            </div>
-          </div>
-        </div>
-        <button id="addTrack" class="add-track"><i class="fas fa-plus"></i> Add Track</button>
-        <div class="edit-section">
-          <div class="edit-controls">
-            <button id="saveTracks" class="btn btn-primary" style="flex:1;">Save (local)</button>
-            <button id="exportTracks" class="btn btn-ghost">Export JSON</button>
-          </div>
-          <div id="tracksStatus" class="small" style="margin-top:8px;color:rgba(255,255,255,0.75)"></div>
+        <h2 style="font-weight:900; color: white; margin-bottom: 10px; font-size: 18px;">Results</h2>
+        <p style="color:rgba(255,255,255,0.86);line-height:1.6">Results from each Saturday race are posted in the TMAL Discord after the final map. A results archive is coming to this site.</p>
+        <div style="margin-top:16px">
+          <a href="https://discord.gg/VKwdUszhFF" target="_blank" rel="noopener" class="btn btn-ghost" style="display:inline-block;padding:10px 12px;border-radius:10px;">See results in Discord</a>
         </div>
       </div>
     </aside>
@@ -440,191 +361,5 @@ nav{
     </div>
   </div>
 </footer>
-<script>
-  // Leaderboard functionality
-  const saveLeaderboardBtn = document.getElementById('saveLeaderboard');
-  const exportLeaderboardBtn = document.getElementById('exportLeaderboard');
-  const resetLeaderboardBtn = document.getElementById('resetLeaderboard');
-  const leaderboardStatus = document.getElementById('leaderboardStatus');
-  
-  function readLeaderboard() {
-    return [...document.querySelectorAll('#leaderboard .lb-row')].map(r => {
-      return { 
-        name: r.querySelector('.lb-name input').value.trim(), 
-        score: Number(r.querySelector('.lb-score input').value) || 0 
-      };
-    });
-  }
-  
-  function writeLeaderboard(data) {
-    const rows = [...document.querySelectorAll('#leaderboard .lb-row')];
-    data.forEach((d, i) => { 
-      if (rows[i]) { 
-        rows[i].querySelector('.lb-name input').value = d.name || ''; 
-        rows[i].querySelector('.lb-score input').value = d.score || 0; 
-      }
-    });
-  }
-  
-  const leaderboardKey = 'tmal_leaderboard_v1';
-  if (localStorage.getItem(leaderboardKey)) {
-    try { 
-      writeLeaderboard(JSON.parse(localStorage.getItem(leaderboardKey))); 
-      leaderboardStatus.textContent = 'Loaded saved leaderboard.'; 
-      setTimeout(() => leaderboardStatus.textContent = '', 2000); 
-    } catch(e) {}
-  }
-  
-  saveLeaderboardBtn.addEventListener('click', () => { 
-    localStorage.setItem(leaderboardKey, JSON.stringify(readLeaderboard())); 
-    leaderboardStatus.textContent = 'Saved locally.'; 
-    setTimeout(() => leaderboardStatus.textContent = '', 2000); 
-  });
-  
-  exportLeaderboardBtn.addEventListener('click', () => { 
-    const data = JSON.stringify(readLeaderboard(), null, 2); 
-    const blob = new Blob([data], { type: 'application/json' }); 
-    const url = URL.createObjectURL(blob); 
-    const a = document.createElement('a'); 
-    a.href = url; 
-    a.download = 'tmal_leaderboard.json'; 
-    document.body.appendChild(a); 
-    a.click(); 
-    a.remove(); 
-    URL.revokeObjectURL(url); 
-  });
-  
-  resetLeaderboardBtn.addEventListener('click', () => { 
-    if (confirm('Are you sure you want to reset the leaderboard to default values?')) {
-      localStorage.removeItem(leaderboardKey); 
-      location.reload(); 
-    }
-  });
-  
-  // Tracks functionality
-  const saveTracksBtn = document.getElementById('saveTracks');
-  const exportTracksBtn = document.getElementById('exportTracks');
-  const resetTracksBtn = document.getElementById('resetTracks');
-  const addTrackBtn = document.getElementById('addTrack');
-  const tracksStatus = document.getElementById('tracksStatus');
-  const tracksList = document.getElementById('tracksList');
-  
-  function readTracks() {
-    return [...tracksList.querySelectorAll('.track-item')].map(item => {
-      return {
-        name: item.querySelector('.editable').value.trim(),
-        description: item.querySelector('.track-desc .editable').value.trim()
-      };
-    });
-  }
-  
-  function writeTracks(data) {
-    tracksList.innerHTML = '';
-    data.forEach((track, index) => {
-      const trackItem = document.createElement('div');
-      trackItem.className = 'track-item';
-      trackItem.innerHTML = `
-        <div class="track-number">${index + 1}.</div>
-        <div style="flex:1;">
-          <input class="editable" value="${track.name}" style="font-weight: 600; color: var(--accent-a);">
-          <div class="track-desc"><input class="editable" value="${track.description}" style="width: 100%; font-size: 14px;"></div>
-        </div>
-        <button class="remove-track"><i class="fas fa-times"></i></button>
-      `;
-      tracksList.appendChild(trackItem);
-    });
-  }
-  
-  function addTrackItem(name = '', description = '') {
-    const trackCount = tracksList.querySelectorAll('.track-item').length;
-    const trackItem = document.createElement('div');
-    trackItem.className = 'track-item';
-    trackItem.innerHTML = `
-      <div class="track-number">${trackCount + 1}.</div>
-      <div style="flex:1;">
-        <input class="editable" value="${name}" style="font-weight: 600; color: var(--accent-a);">
-        <div class="track-desc"><input class="editable" value="${description}" style="width: 100%; font-size: 14px;"></div>
-      </div>
-      <button class="remove-track"><i class="fas fa-times"></i></button>
-    `;
-    tracksList.appendChild(trackItem);
-    
-    // Add event listener to remove button
-    trackItem.querySelector('.remove-track').addEventListener('click', function() {
-      trackItem.remove();
-      updateTrackNumbers();
-    });
-  }
-  
-  function updateTrackNumbers() {
-    const trackItems = tracksList.querySelectorAll('.track-item');
-    trackItems.forEach((item, index) => {
-      item.querySelector('.track-number').textContent = `${index + 1}.`;
-    });
-  }
-  
-  const tracksKey = 'tmal_tracks_v1';
-  const defaultTracks = [
-    { name: 'Desert Drift', description: 'technical lines and a risky sand shortcut' },
-    { name: 'Neon Circuit', description: 'precision braking and high speed' },
-    { name: 'Oasis Loop', description: 'medium-speed with a timing jump' },
-    { name: 'Sandstorm', description: 'visibility challenges and tight corners' },
-    { name: 'Mountain Pass', description: 'elevation changes and sharp turns' }
-  ];
-  
-  if (localStorage.getItem(tracksKey)) {
-    try { 
-      writeTracks(JSON.parse(localStorage.getItem(tracksKey))); 
-      tracksStatus.textContent = 'Loaded saved tracks.'; 
-      setTimeout(() => tracksStatus.textContent = '', 2000); 
-    } catch(e) {}
-  } else {
-    writeTracks(defaultTracks);
-  }
-  
-  // Add event listeners to existing remove buttons
-  document.querySelectorAll('.remove-track').forEach(button => {
-    button.addEventListener('click', function() {
-      this.closest('.track-item').remove();
-      updateTrackNumbers();
-    });
-  });
-  
-  addTrackBtn.addEventListener('click', () => {
-    addTrackItem();
-  });
-  
-  saveTracksBtn.addEventListener('click', () => { 
-    localStorage.setItem(tracksKey, JSON.stringify(readTracks())); 
-    tracksStatus.textContent = 'Saved locally.'; 
-    setTimeout(() => tracksStatus.textContent = '', 2000); 
-  });
-  
-  exportTracksBtn.addEventListener('click', () => { 
-    const data = JSON.stringify(readTracks(), null, 2); 
-    const blob = new Blob([data], { type: 'application/json' }); 
-    const url = URL.createObjectURL(blob); 
-    const a = document.createElement('a'); 
-    a.href = url; 
-    a.download = 'tmal_tracks.json'; 
-    document.body.appendChild(a); 
-    a.click(); 
-    a.remove(); 
-    URL.revokeObjectURL(url); 
-  });
-  
-  resetTracksBtn.addEventListener('click', () => { 
-    if (confirm('Are you sure you want to reset the tracks to default values?')) {
-      localStorage.removeItem(tracksKey); 
-      writeTracks(defaultTracks);
-      tracksStatus.textContent = 'Reset to default tracks.'; 
-      setTimeout(() => tracksStatus.textContent = '', 2000);
-    }
-  });
-  
-  try { 
-    gsap.from('.card', {y:16, opacity:0, duration:0.9, stagger:0.06}); 
-  } catch(e){}
-</script>
 </body>
 </html>
