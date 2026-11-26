@@ -185,3 +185,26 @@ Sorted by impact against effort.
 
 ### Stage 6: SEO, deployment, monitoring
 - Per-page titles/descriptions, OG images, sitemap, canonical, structured data (#10, #11, idea 12), Search Console verification, Lighthouse CI budget in Actions, uptime check on the Discord invite (the Action fails loudly if it expires again).
+
+---
+
+## Results after Stages 1-3 (2026-11-26)
+
+Lighthouse 12, mobile profile, local build served like GitHub Pages:
+
+| Page | Perf | A11y | BP | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| index (before → after) | 78 → 100 | 92 → 100 | 96 → 100 | 73 → 100 | 3.5s → 1.4s | 0 |
+| ar/ (new) | 99 | 100 | 100 | 100 | 2.1s | 0 |
+| tournament | 76 → 100 | 79 → 100 | 96 → 100 | 90 → 100 | 4.1s → 1.4s | 0 |
+| tracks | 74 → 100 | 79 → 100 | 96 → 100 | 90 → 100 | 4.3s → 1.4s | 0 |
+| campaign | 76 → 100 | 100 → 100 | 96 → 100 | 90 → 100 | 3.8s → 1.4s | 0 |
+| faq (new) | 100 | 100 | 100 | 100 | 1.4s | 0 |
+
+Before = live site; after = local build (no real network latency, Lighthouse simulated throttling). Re-run against the live URL after deploy.
+
+Tests: 96 Playwright tests pass (axe WCAG 2.2 A/AA on 12 pages, no horizontal scroll at 320/375/768/1440, links, menu, RTL, motion). html-validate clean. `npm audit`: 0 vulnerabilities.
+
+Security re-audit: no innerHTML/eval, no third-party scripts/styles/fonts, CSP `default-src 'self'` with no inline code, no secrets, Discord invite checked daily in CI.
+
+Open: race start time (site shows the rule until `race.startUtc` is set), native-speaker review of Arabic copy, Search Console verification after deploy.
