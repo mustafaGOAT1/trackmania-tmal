@@ -1,7 +1,7 @@
 <header class="site-header">
   <div class="wrap header-row">
     <a class="brand" href="/{{ loc.prefix }}">
-      {%- set logoId = "h" %}{% include "partials/logo.njk" %}
+      <img class="brand-logo" src="/assets/img/tmal-logo-96.webp" width="44" height="44" alt="">
       <span class="brand-text"><span class="brand-name" lang="en">TMAL</span><span class="brand-sub">{{ t.brandSub }}</span></span>
     </a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-label-open="{{ t.nav.menu }}" data-label-close="{{ t.nav.close }}">
@@ -16,7 +16,7 @@
       </ul>
       <div class="nav-actions">
         <a class="lang-switch" href="/{{ other.prefix }}{{ slug }}" hreflang="{{ other.code }}" lang="{{ other.code }}" title="{{ t.nav.switchLabel }}">{{ t.nav.switchTo }}</a>
-        <a class="btn btn-primary btn-compact" href="{{ site.discordInvite }}" rel="noopener">{{ t.discordShort }}</a>
+        <a class="btn btn-primary btn-compact" href="{{ site.discordInvite }}" rel="noopener"><span>{{ t.discordShort }}</span></a>
       </div>
     </nav>
   </div>

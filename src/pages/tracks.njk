@@ -12,13 +12,12 @@ eleventyComputed:
   description: "{{ i18n[loc.code].maps.description }}"
 ---
 {%- set t = i18n[loc.code] -%}
-<header class="page-head">
-  <div class="wrap">
-    <span class="status">{{ t.maps.status }}</span>
-    <h1>{{ t.maps.h1 }}</h1>
-    <p class="lead">{{ t.maps.lead }}</p>
-  </div>
-</header>
+{%- set heroPhoto = "desert-loop" %}
+{%- set heroAlt = "desertLoop" %}
+{%- set h1 = t.maps.h1 %}
+{%- set chip = t.maps.status %}{%- set chipKind = "info" %}
+{%- set lead = t.maps.lead %}
+{% include "partials/page-hero.njk" %}
 
 <section class="section" aria-labelledby="list-h">
   <div class="wrap two-col">
@@ -34,10 +33,10 @@ eleventyComputed:
       <p class="empty">{{ t.maps.listEmpty }}</p>
       {%- endif %}
     </div>
-    <aside class="panel" aria-labelledby="submit-h">
+    <aside class="panel panel-green lattice" aria-labelledby="submit-h">
       <h2 id="submit-h">{{ t.maps.submitHeading }}</h2>
       <p>{{ t.maps.submitBody }}</p>
-      <a class="btn btn-primary" href="{{ site.discordInvite }}" rel="noopener">{{ t.maps.submitCta }}</a>
+      <a class="btn btn-light" href="{{ site.discordInvite }}" rel="noopener">{{ t.maps.submitCta }}</a>
     </aside>
   </div>
 </section>

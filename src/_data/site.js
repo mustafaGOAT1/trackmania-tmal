@@ -13,6 +13,8 @@ export default {
     // Saturday race. The start is "2 hours after Cup of the Day ends", so it moves a little week to week.
     // If you fix a start time, set it here in UTC ("HH:MM", e.g. "19:00"). The site then shows the
     // local start time, a countdown and an "Add to calendar" file. Leave null to show the rule instead.
+    // "paused" hides the next-race strip and shows a Paused status. Set to "active" when races return.
+    status: "paused",
     startUtc: null,
     durationMinutes: 120,
   },

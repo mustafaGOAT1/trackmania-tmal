@@ -12,11 +12,12 @@ eleventyComputed:
   description: "{{ i18n[loc.code].faq.description }}"
 ---
 {%- set t = i18n[loc.code] -%}
-<header class="page-head">
-  <div class="wrap">
-    <h1>{{ t.faq.h1 }}</h1>
-  </div>
-</header>
+{%- set heroPhoto = "ice-race" %}
+{%- set heroAlt = "iceRace" %}
+{%- set h1 = t.faq.h1 %}
+{%- set chip = false %}
+{%- set lead = false %}
+{% include "partials/page-hero.njk" %}
 
 <section class="section">
   <div class="wrap narrow">

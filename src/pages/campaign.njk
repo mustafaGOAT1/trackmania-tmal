@@ -12,13 +12,12 @@ eleventyComputed:
   description: "{{ i18n[loc.code].campaigns.description }}"
 ---
 {%- set t = i18n[loc.code] -%}
-<header class="page-head">
-  <div class="wrap">
-    <span class="status">{{ t.campaigns.status }}</span>
-    <h1>{{ t.campaigns.h1 }}</h1>
-    <p class="lead">{{ t.campaigns.lead }}</p>
-  </div>
-</header>
+{%- set heroPhoto = "green-lake" %}
+{%- set heroAlt = "greenLake" %}
+{%- set h1 = t.campaigns.h1 %}
+{%- set chip = t.campaigns.status %}{%- set chipKind = "info" %}
+{%- set lead = t.campaigns.lead %}
+{% include "partials/page-hero.njk" %}
 
 <section class="section">
   <div class="wrap narrow">

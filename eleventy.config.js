@@ -1,9 +1,8 @@
 import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
 
 const FONTS = {
-  "node_modules/@fontsource-variable/orbitron/files/orbitron-latin-wght-normal.woff2": "assets/fonts/orbitron.woff2",
+  "node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-italic.woff2": "assets/fonts/montserrat-italic.woff2",
   "node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2": "assets/fonts/montserrat.woff2",
-  "node_modules/@fontsource-variable/noto-kufi-arabic/files/noto-kufi-arabic-arabic-wght-normal.woff2": "assets/fonts/noto-kufi-arabic.woff2",
 };
 
 export default function (eleventyConfig) {

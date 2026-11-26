@@ -1,0 +1,2 @@
+{#- Responsive photo. Needs: photo (file stem), alt, sizes; optional eager. Widths 640/1280 exist for every photo. -#}
+<img src="/assets/img/{{ photo }}-1280.webp" srcset="/assets/img/{{ photo }}-640.webp 640w, /assets/img/{{ photo }}-1280.webp 1280w" sizes="{{ sizes or '100vw' }}" width="1280" height="720" alt="{{ alt }}"{% if eager %} fetchpriority="high"{% else %} loading="lazy" decoding="async"{% endif %}>

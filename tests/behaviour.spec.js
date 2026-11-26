@@ -53,37 +53,42 @@ test("skip link first, then a visible solid focus ring", async ({ page }) => {
   expect(outline).toBe("solid");
 });
 
-test.describe("hero car motion", () => {
-  test("paused when the user prefers reduced motion", async ({ browser }) => {
-    const ctx = await browser.newContext({ reducedMotion: "reduce" });
-    const page = await ctx.newPage();
-    await page.goto("");
-    await page.waitForTimeout(300);
-    expect(await page.evaluate(() => document.querySelector(".racing-line").animationsPaused())).toBe(true);
-    // A parked car sits on the line; the moving one stays hidden.
-    await expect(page.locator(".car-static")).toBeVisible();
-    expect(await page.locator(".car-anim").evaluate((el) => getComputedStyle(el).visibility)).toBe("hidden");
-    await ctx.close();
-  });
-
-  test("runs when motion is allowed and the hero is visible", async ({ browser }) => {
-    const ctx = await browser.newContext({ reducedMotion: "no-preference" });
-    const page = await ctx.newPage();
-    await page.goto("");
-    await expect
-      .poll(() => page.evaluate(() => document.querySelector(".racing-line").animationsPaused()))
-      .toBe(false);
-    await ctx.close();
-  });
+test("Saturday races show as paused, with no next-race countdown", async ({ page }) => {
+  for (const path of ["", "tournament.html", "ar/", "ar/tournament.html"]) {
+    await page.goto(path);
+    await expect(page.locator(".chip-paused").first()).toBeVisible();
+    await expect(page.locator("[data-next-race]")).toHaveCount(0);
+  }
+  await page.goto("faq.html");
+  await expect(page.locator("body")).toContainText("paused");
 });
 
-test("next race shows a real Saturday in the page language", async ({ page }) => {
+test("hero photo is the LCP candidate: eager, high priority, with real alt text", async ({ page }) => {
   await page.goto("");
-  await expect(page.locator("[data-next-day]")).toHaveText(/Saturday/);
-  await page.goto("ar/");
-  await expect(page.locator("[data-next-day]")).toHaveText(/السبت/);
-  // Western digits in Arabic, matching the build-time numbers.
-  await expect(page.locator("[data-next-day]")).not.toHaveText(/[٠-٩]/);
+  const img = page.locator(".hero-media img");
+  await expect(img).toHaveAttribute("fetchpriority", "high");
+  expect((await img.getAttribute("alt")).length).toBeGreaterThan(20);
+  expect(await img.evaluate((el) => el.complete && el.naturalWidth > 0)).toBe(true);
+});
+
+test("every content image has alt text and below-the-fold photos lazy-load", async ({ page }) => {
+  for (const path of ["", "tracks.html", "ar/"]) {
+    await page.goto(path);
+    const imgs = await page.locator("main img").evaluateAll((els) => els.map((e) => ({ alt: e.getAttribute("alt"), lazy: e.loading, hero: !!e.closest(".hero, .page-hero"), deco: e.classList.contains("join-logo") })));
+    for (const i of imgs) {
+      expect(i.alt).not.toBeNull();
+      if (!i.deco) expect(i.alt.length).toBeGreaterThan(10);
+      if (!i.hero) expect(i.lazy).toBe("lazy");
+    }
+  }
+});
+
+test("hero settle animation is off under reduced motion", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce" });
+  const page = await ctx.newPage();
+  await page.goto("");
+  expect(await page.locator(".hero-media img").evaluate((el) => getComputedStyle(el).animationName)).toBe("none");
+  await ctx.close();
 });
 
 test("nextSaturday() picks the right date", async ({ page }) => {

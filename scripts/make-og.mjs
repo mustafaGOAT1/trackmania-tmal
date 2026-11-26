@@ -8,25 +8,22 @@ import { writeFileSync, rmSync } from "node:fs";
 // The card is written next to the built fonts so file:// font URLs resolve (setContent pages cannot load them).
 const font = (f) => `fonts/${f}`;
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Orbitron;src:url(${font("orbitron.woff2")});font-weight:400 900}
+@font-face{font-family:Montserrat;src:url(${font("montserrat-italic.woff2")});font-weight:100 900;font-style:italic}
 @font-face{font-family:Montserrat;src:url(${font("montserrat.woff2")});font-weight:100 900}
 @font-face{font-family:Kufi;src:url(${font("noto-kufi-arabic.woff2")});font-weight:100 900}
 *{margin:0;box-sizing:border-box}
-body{width:1200px;height:630px;background:#0b0d10;color:#f3f1ea;font-family:Montserrat;position:relative;overflow:hidden}
-.track{position:absolute;inset:0}
-.wrap{position:absolute;left:80px;top:96px;right:80px}
-.row{display:flex;align-items:center;gap:28px}
-h1{font:900 150px/1 Orbitron;letter-spacing:4px}
-.en{font:700 44px/1.2 Montserrat;margin-top:28px}
-.ar{font:700 44px/1.5 Kufi;direction:rtl;text-align:left;color:#a9b0ba;margin-top:6px}
-.chips{position:absolute;left:80px;bottom:72px;display:flex;gap:14px}
-.cp{font:700 26px/1 Orbitron;background:#ffcc2f;color:#0b0d10;padding:12px 16px;border-radius:4px}
-.chip{font:700 28px/1 Montserrat;border:2px solid #2a313b;padding:10px 18px;border-radius:4px;background:#151920}
+body{width:1200px;height:630px;background:#07090a;color:#f4f6f2;font-family:Montserrat;position:relative;overflow:hidden}
+.photo{position:absolute;top:0;right:0;width:640px;height:630px;object-fit:cover;clip-path:polygon(18% 0,100% 0,100% 100%,0 100%)}
+.wrap{position:absolute;left:64px;top:64px;width:600px}
+.logo{width:132px;height:132px;border-radius:26px}
+h1{font:italic 900 72px/0.98 Montserrat;text-transform:uppercase;margin-top:34px}
+.ar{font:800 38px/1.5 Kufi;direction:rtl;text-align:left;color:#a7b3ab;margin-top:14px}
+.band{position:absolute;left:0;bottom:0;width:1200px;height:16px;background:#5aba00}
 </style></head><body>
-<svg class="track" viewBox="0 0 1200 630"><path d="M640 640 C 760 560 800 470 900 450 S 1100 420 1140 300 S 1150 80 1260 40" fill="none" stroke="#1c212a" stroke-width="70" stroke-linecap="round"/><path d="M640 640 C 760 560 800 470 900 450 S 1100 420 1140 300 S 1150 80 1260 40" fill="none" stroke="#2a313b" stroke-width="3" stroke-dasharray="18 20"/><rect x="1118" y="292" width="40" height="22" rx="4" fill="#ffcc2f" stroke="#ff6a3d" stroke-width="3" transform="rotate(-70 1138 303)"/></svg>
-<div class="wrap"><div class="row"><svg width="130" height="130" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#ffcc2f"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs><rect width="64" height="64" rx="12" fill="#151920"/><path d="M12 44 L28 18 L52 44 Z" fill="url(#g)"/></svg><h1>TMAL</h1></div>
-<p class="en">TrackMania Arab League</p><p class="ar">الدوري العربي لتراك مانيا</p></div>
-<div class="chips"><span class="cp">CP1</span><span class="chip">Every Saturday</span><span class="chip">Open race</span></div>
+<img class="photo" src="img/hero-m-960.webp" alt="">
+<div class="wrap"><img class="logo" src="img/tmal-logo-192.webp" alt="">
+<h1>TrackMania<br>Arab League</h1><p class="ar">الدوري العربي لتراك مانيا</p></div>
+<div class="band"></div>
 </body></html>`;
 
 const browser = await chromium.launch({ channel: "chrome" });

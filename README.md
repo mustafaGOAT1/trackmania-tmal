@@ -31,7 +31,8 @@ Other scripts:
 | I want to... | Edit |
 |---|---|
 | Change the Discord invite | `src/_data/site.js` (`discordInvite` and `discordInviteCode`) |
-| Set a fixed race start time | `src/_data/site.js` → `race.startUtc`, e.g. `"19:00"` (UTC). Turns on local time + countdown |
+| Pause / resume Saturday races | `src/_data/site.js` → `race.status`: `"paused"` or `"active"` |
+| Set a fixed race start time | `src/_data/site.js` → `race.startUtc`, e.g. `"19:00"` (UTC). Turns on local time + countdown (when active) |
 | Change any text | `src/_data/i18n/en.json` **and** `ar.json` (same keys in both; the build checks this) |
 | Publish race results | `src/_data/results.json`: `[{ "date": "2026-11-28", "winner": "PlayerName" }]` |
 | List a published map | `src/_data/maps.json`: `[{ "name": "...", "author": "...", "url": "https://trackmania.exchange/..." }]` |
@@ -56,4 +57,15 @@ src/pages/        one template per page, built once per language
 src/assets/       css, js, favicon, og image
 scripts/          local server, data validation, invite check, OG image
 tests/            Playwright + axe
+```
+
+## Arabic font subset
+
+`src/assets/fonts/noto-kufi-arabic.woff2` is Noto Kufi Arabic cut down to the core Arabic block (54 KB instead of 124 KB).
+Regenerate after updating the font package (needs `pip install fonttools brotli`):
+
+```sh
+python -m fontTools.subset node_modules/@fontsource-variable/noto-kufi-arabic/files/noto-kufi-arabic-arabic-wght-normal.woff2 \
+  --unicodes="U+0600-06FF,U+200C-200F,U+2066-2069,U+FEFF,U+00A0,U+0020-002F,U+003A-0040" \
+  --layout-features='*' --flavor=woff2 --output-file=src/assets/fonts/noto-kufi-arabic.woff2
 ```

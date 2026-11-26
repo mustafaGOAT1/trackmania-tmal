@@ -12,12 +12,12 @@ eleventyComputed:
   description: "{{ i18n[loc.code].rules.description }}"
 ---
 {%- set t = i18n[loc.code] -%}
-<header class="page-head">
-  <div class="wrap">
-    <h1>{{ t.rules.h1 }}</h1>
-    <p class="lead">{{ t.rules.lead }}</p>
-  </div>
-</header>
+{%- set heroPhoto = "flying-cars" %}
+{%- set heroAlt = "flyingCars" %}
+{%- set h1 = t.rules.h1 %}
+{%- set chip = false %}
+{%- set lead = t.rules.lead %}
+{% include "partials/page-hero.njk" %}
 
 <section class="section" aria-labelledby="community-h">
   <div class="wrap">

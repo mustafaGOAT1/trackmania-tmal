@@ -18,7 +18,7 @@
 <link rel="alternate" hreflang="ar" href="{{ site.url }}/ar/{{ slug }}">
 <link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ slug }}">
 {%- endif %}
-<meta name="theme-color" content="#0b0d10">
+<meta name="theme-color" content="#07090a">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ site.name }} (TMAL)">
@@ -32,9 +32,16 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="TMAL, TrackMania Arab League">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/{{ 'noto-kufi-arabic' if loc.code == 'ar' else 'montserrat' }}.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/orbitron.woff2" as="font" type="font/woff2" crossorigin>
+{%- if loc.code != "ar" %}
+<link rel="preload" href="/assets/fonts/montserrat-italic.woff2" as="font" type="font/woff2" crossorigin>
+{%- endif %}
+{%- if preloadHero %}
+<link rel="preload" as="image" href="/assets/img/hero-m-640.webp" imagesrcset="{{ '/assets/img/hero-m-640.webp' | url }} 640w, {{ '/assets/img/hero-m-960.webp' | url }} 960w" imagesizes="100vw" media="(max-width: 699px)" fetchpriority="high">
+<link rel="preload" as="image" href="/assets/img/hero-1920.webp" imagesrcset="{{ '/assets/img/hero-1280.webp' | url }} 1280w, {{ '/assets/img/hero-1920.webp' | url }} 1920w, {{ '/assets/img/hero-2560.webp' | url }} 2560w" imagesizes="100vw" media="(min-width: 700px)" fetchpriority="high">
+{%- endif %}
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="module" src="/assets/js/site.js"></script>
 <noscript><link rel="stylesheet" href="/assets/css/nojs.css"></noscript>

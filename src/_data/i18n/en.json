@@ -37,52 +37,60 @@
     "calendar": "Add Saturday races to my calendar"
   },
   "footer": {
-    "about": "A community for Arabic-speaking TrackMania racers. Race nights, original maps and a crew to race with.",
+    "about": "A community for Arabic-speaking Trackmania racers. Original maps, replays and a crew to race with.",
     "pages": "Pages",
     "community": "Community",
     "disclaimer": "Community project. Not affiliated with Ubisoft or Nadeo. Trackmania is a trademark of Ubisoft.",
     "built": "Updated"
   },
   "home": {
-    "title": "TrackMania Arab League (TMAL) | Saturday races",
-    "description": "TMAL is a TrackMania community for Arabic-speaking racers: an open race every Saturday, original maps in the works, and a Discord to share PBs and find teammates.",
+    "title": "TrackMania Arab League (TMAL) | Arab Trackmania community",
+    "description": "TMAL is the Trackmania community for Arabic-speaking racers: race together, chase PBs, build maps inspired by the region, and hang out on Discord.",
     "h1": "TrackMania Arab League",
-    "lead": "The home for Arabic-speaking TrackMania racers. Race with us every Saturday, chase each other's PBs, and build maps inspired by our part of the world.",
-    "ctaSecondary": "See the race night format",
-    "formatCp": "CP2",
-    "formatHeading": "How race night works",
-    "formatIntro": "Simple on purpose, so anyone can drop in.",
-    "format": [
+    "lead": "The home for Arabic-speaking Trackmania racers. Chase each other's PBs, build maps inspired by our part of the world, and find a crew that drives at your hours.",
+    "ctaSecondary": "See TMAL Originals",
+    "statusLabel": "Saturday races",
+    "statusBody": "Saturday race night is paused for now. Discord hears first when it comes back.",
+    "statusCta": "Get notified in Discord",
+    "rows": [
       {
-        "k": "Maps",
-        "v": "3 to 5 community maps per session"
+        "n": "01",
+        "h": "Race together",
+        "p": "Hop into a lobby with Arabic-speaking racers. Share replays, swap lines, and push each other to the next PB.",
+        "img": "dirtRace",
+        "file": "dirt-race",
+        "link": "rules.html",
+        "linkText": "Community rules"
       },
       {
-        "k": "Scoring",
-        "v": "Best combined time wins"
+        "n": "02",
+        "h": "Maps from our part of the world",
+        "p": "TMAL Originals are member-built tracks inspired by the region: desert lines, neon cities, coastal roads. In the workshop now.",
+        "img": "desertLoop",
+        "file": "desert-loop",
+        "link": "tracks.html",
+        "linkText": "About TMAL Originals"
       },
       {
-        "k": "Entry",
-        "v": "Open server, no registration for weekly races"
-      },
-      {
-        "k": "Fair play",
-        "v": "Report cheating to the admins in Discord"
+        "n": "03",
+        "h": "Run by the community",
+        "p": "Campaigns, events and map pools come from members. Got an idea for one? Bring it to Discord and build it with us.",
+        "img": "iceRace",
+        "file": "ice-race",
+        "link": "campaign.html",
+        "linkText": "About campaigns"
       }
     ],
-    "formatLink": "Full format and rules",
-    "mapsCp": "CP3",
-    "mapsHeading": "TMAL Originals",
-    "mapsStatus": "In the workshop",
-    "mapsBody": "Our creators are building original maps inspired by the Middle East: desert lines, neon cities, coastal tracks. They will become the official TMAL map pool and campaigns.",
-    "mapsCta": "Submit your map in #track-submissions"
+    "mapsCta": "Submit your map in #track-submissions",
+    "joinHeading": "Your next PB starts in Discord",
+    "joinBody": "Announcements, map drops, replays and people to race with. Free to join."
   },
   "race": {
-    "title": "Saturday race night | TMAL",
-    "description": "The TMAL weekly race: every Saturday, 2 hours after Cup of the Day ends. 3 to 5 community maps, best combined time wins, open to everyone.",
+    "title": "Saturday race night (paused) | TMAL",
+    "description": "TMAL's Saturday race night is paused for now. Here is how it runs when it returns: 3 to 5 community maps, best combined time wins, open to everyone.",
     "h1": "Saturday race night",
-    "lead": "Every Saturday, two hours after Cup of the Day finishes. Join the server, drive the maps, and see where you land.",
-    "formatHeading": "Format",
+    "lead": "Paused for now. When it returns it runs every Saturday, two hours after Cup of the Day finishes. Discord announces the comeback first.",
+    "formatHeading": "Format, for when it returns",
     "format": [
       "Held every Saturday, 2 hours after Cup of the Day finishes.",
       "3 to 5 maps per session. Best combined time wins.",
@@ -90,14 +98,11 @@
       "No registration for weekly races. Special championship events may need sign-up in advance.",
       "Weekly races are for fun and community. Prizes for special events are announced in advance."
     ],
-    "resultsCp": "CP2",
     "resultsHeading": "Results",
-    "resultsEmpty": "No results are published on the site yet. Results from each race are posted in Discord after the final map.",
+    "resultsEmpty": "No results are published on the site yet. Past race results are in Discord.",
     "resultsCta": "See results in Discord",
-    "poolCp": "CP3",
-    "poolHeading": "Map pool",
-    "poolEmpty": "This week's maps are announced in Discord before the race.",
-    "rulesLink": "Read the race rules"
+    "rulesLink": "Read the race rules",
+    "pausedCta": "Get notified in Discord"
   },
   "maps": {
     "title": "TMAL Originals: Middle East inspired TrackMania maps",
@@ -183,7 +188,7 @@
   },
   "faq": {
     "title": "TMAL FAQ: joining, Saturday races and maps",
-    "description": "Answers about TMAL: how to join, when races happen, registration, prizes, submitting maps, and fixing connection or lag issues.",
+    "description": "Answers about TMAL: how to join, the paused Saturday races, registration, prizes, submitting maps, and fixing connection or lag issues.",
     "h1": "Frequently asked questions",
     "groups": [
       {
@@ -204,7 +209,7 @@
         "items": [
           {
             "q": "When are the races?",
-            "a": "Every Saturday, starting 2 hours after Cup of the Day finishes. Exact times and server details are posted in Discord."
+            "a": "Saturday race night is paused for now. When it returns, it runs every Saturday, 2 hours after Cup of the Day finishes. Discord announces it first."
           },
           {
             "q": "Do I need to register?",
@@ -250,5 +255,19 @@
     "h1": "Wrong way",
     "lead": "This page does not exist. It may have moved when the site was rebuilt.",
     "cta": "Back to the start line"
+  },
+  "status": {
+    "paused": "Paused",
+    "live": "Live"
+  },
+  "credit": "Trackmania images: official media © Ubisoft Nadeo.",
+  "img": {
+    "hero": "Red Trackmania Stadium car on a podium, with screens showing the game's environments behind it",
+    "dirtRace": "Three Trackmania cars racing side by side on a dirt section of a stadium track",
+    "desertLoop": "Trackmania car heading into a giant loop in a red desert canyon",
+    "iceRace": "A pack of Trackmania cars racing on ice in a snowy stadium",
+    "stadium": "Packed Trackmania stadium with grandstands around the track",
+    "greenLake": "Trackmania cars racing along a road bridge through a green lakeside forest",
+    "flyingCars": "Trackmania cars flying through the air over a stadium straight"
   }
 }

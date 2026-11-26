@@ -2,7 +2,7 @@
   <div class="wrap footer-grid">
     <div class="footer-about">
       <a class="brand" href="/{{ loc.prefix }}">
-        {%- set logoId = "f" %}{% include "partials/logo.njk" %}
+        <img class="brand-logo" src="/assets/img/tmal-logo-96.webp" width="44" height="44" alt="" loading="lazy">
         <span class="brand-text"><span class="brand-name" lang="en">TMAL</span><span class="brand-sub">{{ t.brandSub }}</span></span>
       </a>
       <p>{{ t.footer.about }}</p>
@@ -24,7 +24,7 @@
     </div>
   </div>
   <div class="wrap footer-base">
-    <p>{{ t.footer.disclaimer }}</p>
+    <p>{{ t.footer.disclaimer }} {{ t.credit }}</p>
     <p>© {{ site.year }} <span lang="en">TrackMania Arab League</span> · {{ t.footer.built }} <time datetime="{{ site.buildTime | isoDate }}">{{ site.buildTime | dateLong(loc.code) }}</time></p>
   </div>
 </footer>

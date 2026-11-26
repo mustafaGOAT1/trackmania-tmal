@@ -20,7 +20,7 @@ function initMenu() {
     }
   });
   // Close when resizing up to the desktop layout so the state never gets stuck.
-  matchMedia("(min-width: 900px)").addEventListener("change", (e) => e.matches && setOpen(false));
+  matchMedia("(min-width: 980px)").addEventListener("change", (e) => e.matches && setOpen(false));
 }
 
 /* ---------- Next race (local time) ---------- */
@@ -69,25 +69,5 @@ function initNextRace() {
   setInterval(tick, 60000);
 }
 
-/* ---------- Hero car (one motion, respects preferences and visibility) ---------- */
-function initCar() {
-  const motion = document.querySelector(".car-motion");
-  const svg = motion?.ownerSVGElement;
-  if (!motion || !svg) return;
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  let visible = false;
-  let started = false;
-  const update = () => {
-    const run = visible && !reduce.matches && !document.hidden;
-    if (run && !started) { motion.beginElement(); started = true; svg.classList.add("is-running"); }
-    if (run) svg.unpauseAnimations(); else svg.pauseAnimations();
-  };
-  new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; update(); }).observe(svg);
-  reduce.addEventListener("change", update);
-  document.addEventListener("visibilitychange", update);
-  svg.pauseAnimations();
-}
-
 initMenu();
 initNextRace();
-initCar();

@@ -17,9 +17,11 @@ at the project path `/trackmania-tmal/`. Every page template paginates over `src
   JSON-LD `<script type="application/ld+json">` is fine.
 - Links are root-relative (`/assets/...`, `/{{ loc.prefix }}page.html`); the HtmlBase plugin adds the path prefix.
 - Discord invite is only in `src/_data/site.js`. Tests fail if any other Discord URL appears.
-- Motion: one hero car only, paused off-screen and under `prefers-reduced-motion`.
+- Motion: hero photo settle + image hover zoom only; all off under `prefers-reduced-motion`.
+- Trackmania images are official Ubisoft Nadeo media, unmodified (crop/resize only); sources in `src/assets/img/CREDITS.md`.
+- Saturday races: `site.race.status` in `src/_data/site.js` is "paused" (shows Paused chips, hides next-race strip). Set "active" when they return.
 - No secrets in code. None are needed today; if one ever is, use env vars and add `.env.example`.
 
 ## Open items
-- `site.race.startUtc` is null until the organisers fix a start time.
+- Saturday races paused (2026-11-26). `site.race.startUtc` is null until a start time is fixed.
 - Arabic copy needs a native-speaker review.

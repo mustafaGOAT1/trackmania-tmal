@@ -1,0 +1,12 @@
+{#- Photo-backed page header. Needs: heroPhoto (file stem), heroAlt (key in t.img), h1, optional chip + lead. -#}
+<header class="page-hero">
+  <div class="page-hero-media">
+    {%- set photo = heroPhoto %}{% set alt = t.img[heroAlt] %}{% set eager = true %}{% set sizes = "100vw" %}
+    {% include "partials/photo.njk" %}
+  </div>
+  <div class="wrap page-hero-copy">
+    {%- if chip %}<span class="chip-status chip-{{ chipKind or 'info' }}">{{ chip }}</span>{% endif %}
+    <h1>{{ h1 }}</h1>
+    {%- if lead %}<p class="lead">{{ lead }}</p>{% endif %}
+  </div>
+</header>
