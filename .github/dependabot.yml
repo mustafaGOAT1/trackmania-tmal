@@ -1,0 +1,22 @@
+# Weekly pull requests for outdated npm packages and GitHub Actions (also clears the
+# "Node 20 actions are deprecated" warnings as new action versions ship).
+# Each PR runs the full CI (build, HTML lint, Playwright + axe) before you merge it.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]

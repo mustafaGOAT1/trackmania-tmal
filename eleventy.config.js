@@ -1,11 +1,7 @@
 import { EleventyHtmlBasePlugin } from "@11ty/eleventy";
-import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { assetHash } from "./scripts/lib/asset-hash.mjs";
 
-// Short content hash of a file in src/assets, used as ?v= so browsers fetch new CSS/JS
-// right after a deploy instead of reusing GitHub Pages' cached copy (max-age 10 min).
-export const assetHash = (path) =>
-  createHash("sha256").update(readFileSync(new URL(`./src/assets/${path}`, import.meta.url))).digest("hex").slice(0, 10);
+export { assetHash };
 
 // JSON for <script type="application/ld+json">. Escapes <, > and & so a string
 // containing "</script>" can never close the tag early (defence against injected markup).
