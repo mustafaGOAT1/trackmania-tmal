@@ -33,4 +33,4 @@ eleventyComputed:
   </div>
 </section>
 
-<script type="application/ld+json">{{ t.faq.groups | faqSchema(loc.code) | dump | safe }}</script>
+<script type="application/ld+json">{{ t.faq.groups | faqSchema(loc.code) | jsonld | safe }}</script>

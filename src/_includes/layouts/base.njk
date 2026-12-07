@@ -42,11 +42,11 @@
 <link rel="preload" as="image" href="/assets/img/hero-m-640.webp" imagesrcset="{{ '/assets/img/hero-m-640.webp' | url }} 640w, {{ '/assets/img/hero-m-960.webp' | url }} 960w" imagesizes="100vw" media="(max-width: 699px)" fetchpriority="high">
 <link rel="preload" as="image" href="/assets/img/hero-1920.webp" imagesrcset="{{ '/assets/img/hero-1280.webp' | url }} 1280w, {{ '/assets/img/hero-1920.webp' | url }} 1920w, {{ '/assets/img/hero-2560.webp' | url }} 2560w" imagesizes="100vw" media="(min-width: 700px)" fetchpriority="high">
 {%- endif %}
-<link rel="stylesheet" href="/assets/css/site.css">
-<script type="module" src="/assets/js/site.js"></script>
-<noscript><link rel="stylesheet" href="/assets/css/nojs.css"></noscript>
+<link rel="stylesheet" href="/assets/css/site.css?v={{ 'css/site.css' | assetHash }}">
+<script type="module" src="/assets/js/site.js?v={{ 'js/site.js' | assetHash }}"></script>
+<noscript><link rel="stylesheet" href="/assets/css/nojs.css?v={{ 'css/nojs.css' | assetHash }}"></noscript>
 {%- if jsonld %}
-<script type="application/ld+json">{{ jsonld | dump | safe }}</script>
+<script type="application/ld+json">{{ jsonld | jsonld | safe }}</script>
 {%- endif %}
 </head>
 <body data-page="{{ pageKey }}">
