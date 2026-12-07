@@ -9,6 +9,8 @@ export default async function () {
   try {
     const res = await fetchWithRetry(url, {
       init: { headers: { "User-Agent": "TMAL-site-build (https://github.com/mustafagoat1/trackmania-tmal)" } },
+      // Counts are optional (hidden on failure), so local builds give up quickly; CI tries harder.
+      retries: process.env.CI ? 3 : 1,
       log: (m) => console.warn(`[discord] ${m}`),
     });
     const body = await res.json();

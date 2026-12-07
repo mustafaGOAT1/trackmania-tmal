@@ -16,7 +16,7 @@ There is no server, database, user account, form or payment. That decides which
 | Feature flags | `site.race.status` ("paused"/"active") switches the race UI without code changes |
 | Caching, cache invalidation | CSS/JS URLs carry a content hash (`?v=`), so a deploy is picked up at once; images and fonts are immutable files |
 | Build caching | `actions/setup-node` with `cache: npm` |
-| Dependency hell, semantic versioning | Lockfile + `npm ci`; Dependabot opens weekly grouped PRs, each gated by full CI |
+| Dependency hell, semantic versioning | Lockfile + `npm ci`; Dependabot opens weekly grouped PRs. npm PRs are fully tested by CI. Actions PRs only test build steps (deploy and smoke run on `main`), so after merging one, watch that main run and revert if it goes red |
 | XSS | CSP `default-src 'self'` with no inline scripts; JSON-LD escapes `< > &`; all copy is first-party data |
 | Secrets management | No secrets needed (Discord counts come from the public invite API). If one is ever needed: GitHub Actions secrets + `.env.example`, never in code |
 | TLS, encryption in transit, HTTP/2, DNS | Provided by GitHub Pages (HTTPS enforced, HTTP/2, github.io DNS) |
